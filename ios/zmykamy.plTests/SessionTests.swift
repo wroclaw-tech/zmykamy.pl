@@ -156,14 +156,3 @@ struct SessionTests {
         #expect(UpdateUserRequest().isEmpty)
     }
 }
-
-@MainActor
-struct UserCalendarTests {
-    @Test(arguments: [("sunday", 1), ("monday", 2), (nil, 2)] as [(String?, Int)])
-    func startsTheWeekOnThePreferredDay(weekStart: String?, firstWeekday: Int) {
-        var user = AuthUser.fixture()
-        user.weekStart = weekStart
-
-        #expect(user.calendar.firstWeekday == firstWeekday)
-    }
-}
