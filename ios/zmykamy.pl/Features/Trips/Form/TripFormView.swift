@@ -35,7 +35,7 @@ struct TripFormView: View {
         _destination = State(initialValue: trip?.destination ?? destination)
         _startDate = State(initialValue: trip?.startDate.date() ?? today)
         _endDate = State(initialValue: trip?.endDate.date() ?? today)
-        _currency = State(initialValue: trip?.currency ?? user.defaultCurrency ?? "PLN")
+        _currency = State(initialValue: trip?.currency ?? Locale.current.currency?.identifier ?? "PLN")
     }
 
     private var calendar: Calendar {

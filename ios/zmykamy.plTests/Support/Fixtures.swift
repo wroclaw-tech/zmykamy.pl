@@ -15,9 +15,15 @@ extension Trip {
         name: String = "Lizbona",
         from start: LocalDate = LocalDate(year: 2027, month: 5, day: 12),
         to end: LocalDate = LocalDate(year: 2027, month: 5, day: 18),
-        role: TripRole = .organizer
+        role: TripRole = .organizer,
+        country: String? = nil,
+        members: [TripMember] = []
     ) -> Trip {
-        Trip(id: id, name: name, destination: nil, startDate: start, endDate: end, currency: "PLN", coverUrl: nil, myRole: role, members: [])
+        let destination = country.map { TripDestination(name: name, country: $0, latitude: nil, longitude: nil) }
+        return Trip(
+            id: id, name: name, destination: destination, startDate: start, endDate: end,
+            currency: "PLN", coverUrl: nil, myRole: role, members: members
+        )
     }
 }
 

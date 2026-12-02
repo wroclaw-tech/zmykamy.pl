@@ -33,23 +33,8 @@ struct AppSettingsView: View {
     @State private var errorMessage = ""
     @State private var isShowingError = false
 
-    private static let languages = [
-        SettingOption(id: "pl", title: "Polski"),
-        SettingOption(id: "en", title: "English"),
-    ]
-
-    private static let currencies = [
-        SettingOption(id: "PLN", title: "PLN · zł"),
-        SettingOption(id: "EUR", title: "EUR · €"),
-        SettingOption(id: "USD", title: "USD · $"),
-        SettingOption(id: "GBP", title: "GBP · £"),
-        SettingOption(id: "CZK", title: "CZK · Kč"),
-    ]
-
-    private static let dateFormats = ["dd.MM.yyyy", "yyyy-MM-dd", "dd/MM/yyyy", "MM/dd/yyyy"].map { pattern in
-        let formatter = DateFormatter()
-        formatter.dateFormat = pattern
-        return SettingOption(id: pattern, title: formatter.string(from: .now))
+    private var currentClimate: VacationClimate {
+        VacationClimate(rawValue: user.themePalette ?? "") ?? .ocean
     }
 
     private static let weekStarts = [
@@ -60,20 +45,18 @@ struct AppSettingsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.s24) {
-                FormSection(
-                    title: "OGÓLNE",
-                    footnote: "Waluta domyślna podpowiada się przy tworzeniu nowego wyjazdu.",
-                    separatorInset: 62
-                ) {
-                    MenuRow(icon: .language, title: "Język", options: Self.languages, selection: user.language ?? "pl") {
-                        save(UpdateUserRequest(language: $0))
+                VStack(spacing: Spacing.s8) {
+                    SectionLabel(text: "WYGLĄD")
+                    ListCard(separatorInset: 62) {
+                        SettingsRow(icon: .palette, title: "Kolorystyka", value: theme.name) {
+                            ThemeSettingsView(current: currentClimate)
+                        } rowDetails: {
+                            ThemePreview(theme: theme, size: 16)
+                        }
                     }
-                    MenuRow(icon: .payments, title: "Waluta domyślna", options: Self.currencies, selection: user.defaultCurrency ?? "PLN") {
-                        save(UpdateUserRequest(defaultCurrency: $0))
-                    }
-                    MenuRow(icon: .calendarToday, title: "Format daty", options: Self.dateFormats, selection: user.dateFormat ?? "dd.MM.yyyy") {
-                        save(UpdateUserRequest(dateFormat: $0))
-                    }
+                }
+
+                FormSection(title: "OGÓLNE", separatorInset: 62) {
                     MenuRow(icon: .eventNote, title: "Początek tygodnia", options: Self.weekStarts, selection: user.weekStart ?? "monday") {
                         save(UpdateUserRequest(weekStart: $0))
                     }

@@ -44,10 +44,16 @@ private struct AvatarView: View {
 struct ProfileView: View {
     let user: AuthUser
     @Environment(AuthStore.self) private var auth
+    @Environment(TripsStore.self) private var trips
+    @Environment(ExpensesStore.self) private var expenses
     @Environment(\.theme) private var theme
 
-    private var currentClimate: VacationClimate {
-        VacationClimate(rawValue: user.themePalette ?? "") ?? .ocean
+    private var stats: TravelStats {
+        TravelStats(trips: trips.trips, today: LocalDate(.now))
+    }
+
+    private var debts: [OutstandingDebt] {
+        OutstandingDebt.all(in: trips.trips, settlements: expenses.settlements, userID: user.id)
     }
 
     var body: some View {
@@ -65,40 +71,43 @@ struct ProfileView: View {
                 }
 
                 HStack(spacing: 0) {
-                    StatView(number: 0, label: "todo")
+                    StatView(
+                        number: stats.tripCount,
+                        label: PolishPlural.form(stats.tripCount, one: "wyjazd", few: "wyjazdy", many: "wyjazdów")
+                    )
                     StatDivider()
-                    StatView(number: 0, label: "todo")
+                    StatView(
+                        number: stats.countryCount,
+                        label: PolishPlural.form(stats.countryCount, one: "kraj", few: "kraje", many: "krajów")
+                    )
                     StatDivider()
-                    StatView(number: 0, label: "todo")
+                    StatView(number: stats.dayCount, label: stats.dayCount == 1 ? "dzień w drodze" : "dni w drodze")
                 }
                 .padding(.horizontal, Spacing.s8)
                 .padding(.vertical, Spacing.s16)
                 .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
 
-                Button {
-                } label: {
-                    HStack(spacing: Spacing.s12) {
-                        IconBadge(image: .payments, foreground: .neutralWhite, background: theme.accent)
-                        VStack(alignment: .leading, spacing: 1) {
-                            Text("Do oddania: todo")
-                                .typography(.bodyEmphasis)
-                                .foregroundStyle(.neutralInk)
-                            Text("todo")
-                                .typography(.footnote)
-                                .foregroundStyle(.neutralInk2)
-                        }
-                        Spacer(minLength: Spacing.s8)
-                        Image(.chevronRight)
-                            .resizable()
-                            .frame(width: 20, height: 20)
-                            .foregroundStyle(theme.accent)
+                if let onlyDebt = debts.first, debts.count == 1 {
+                    NavigationLink {
+                        SettlementView(trip: onlyDebt.trip, user: user)
+                    } label: {
+                        DebtBanner(
+                            amount: MoneyFormat.string(minorUnits: onlyDebt.amount, currency: onlyDebt.trip.currency),
+                            subtitle: [onlyDebt.trip.name, onlyDebt.creditorSummary].compactMap(\.self).joined(separator: " · ")
+                        )
                     }
-                    .padding(.horizontal, Spacing.s14)
-                    .padding(.vertical, Spacing.s12)
-                    .background(theme.accentTint, in: .rect(cornerRadius: Radius.lg))
-                    .contentShape(.rect)
+                    .buttonStyle(.plain)
+                } else if debts.count > 1 {
+                    NavigationLink {
+                        DebtsListView(user: user)
+                    } label: {
+                        DebtBanner(
+                            amount: DebtTotal.formatted(OutstandingDebt.totals(of: debts)),
+                            subtitle: "\(debts.count) \(PolishPlural.form(debts.count, one: "wyjazd", few: "wyjazdy", many: "wyjazdów"))"
+                        )
+                    }
+                    .buttonStyle(.plain)
                 }
-                .buttonStyle(.plain)
 
                 VStack(spacing: Spacing.s8) {
                     SectionLabel(text: "KONTO")
@@ -118,14 +127,6 @@ struct ProfileView: View {
                 VStack(spacing: Spacing.s8) {
                     SectionLabel(text: "APLIKACJA")
                     ListCard(separatorInset: 62) {
-                        SettingsRow(icon: .palette, title: "Kolorystyka", value: theme.name) {
-                            ThemeSettingsView(current: currentClimate)
-                        } rowDetails: {
-                            ThemePreview(theme: theme, size: 16)
-                        }
-                        SettingsRow(icon: .notifications, title: "Powiadomienia") {
-                            EmptyView()
-                        }
                         SettingsRow(icon: .settings, title: "Ustawienia aplikacji") {
                             AppSettingsView(user: user)
                         }
@@ -154,10 +155,48 @@ struct ProfileView: View {
             .padding(.bottom, 48)
         }
         .background { theme.background.ignoresSafeArea() }
+        .task(id: debts.map(\.trip.id)) { await loadExpensesOfTripsWithDebt() }
+    }
+
+    private func loadExpensesOfTripsWithDebt() async {
+        for debt in debts where expenses.settlement(for: debt.trip) == nil {
+            try? await expenses.load(debt.trip)
+        }
+    }
+}
+
+private struct DebtBanner: View {
+    let amount: String
+    let subtitle: String
+    @Environment(\.theme) private var theme
+
+    var body: some View {
+        HStack(spacing: Spacing.s12) {
+            IconBadge(image: .payments, foreground: .neutralWhite, background: theme.accent)
+            VStack(alignment: .leading, spacing: 1) {
+                Text("Do oddania: \(amount)")
+                    .typography(.bodyEmphasis)
+                    .foregroundStyle(.neutralInk)
+                Text(subtitle)
+                    .typography(.footnote)
+                    .foregroundStyle(.neutralInk2)
+            }
+            Spacer(minLength: Spacing.s8)
+            Image(.chevronRight)
+                .resizable()
+                .frame(width: 20, height: 20)
+                .foregroundStyle(theme.accent)
+        }
+        .padding(.horizontal, Spacing.s14)
+        .padding(.vertical, Spacing.s12)
+        .background(theme.accentTint, in: .rect(cornerRadius: Radius.lg))
+        .contentShape(.rect)
     }
 }
 
 #Preview {
+    let auth = AuthStore()
+    let trips = TripsStore(auth: auth)
     NavigationStack {
         ProfileView(user: AuthUser(
             id: "preview",
@@ -169,5 +208,7 @@ struct ProfileView: View {
             termsAcceptedAt: .now
         ))
     }
-    .environment(AuthStore())
+    .environment(auth)
+    .environment(trips)
+    .environment(ExpensesStore(api: trips.api, trips: trips))
 }
