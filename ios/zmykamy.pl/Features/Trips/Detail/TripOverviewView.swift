@@ -204,6 +204,7 @@ struct TripOverviewView: View {
                         Image(.moreHoriz)
                     }
                     .accessibilityLabel("Więcej")
+                    .tint(Color(light: theme.accent, dark: .neutralWhite))
                     .disabled(isDeleting)
                 }
             }
