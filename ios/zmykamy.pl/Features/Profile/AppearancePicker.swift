@@ -55,13 +55,14 @@ private struct AppearanceThumbnail: View {
 
 private struct AppearanceOption: View {
     let appearance: Appearance
-    let isSelected: Bool
-    let action: () -> Void
+    @Binding var selection: Appearance
     @Environment(\.theme) private var theme
+
+    private var isSelected: Bool { appearance == selection }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: Radius.sm)
-        Button(action: action) {
+        Button { selection = appearance } label: {
             VStack(spacing: Spacing.s8) {
                 AppearanceThumbnail(appearance: appearance)
                     .frame(height: 108)
@@ -106,9 +107,7 @@ struct AppearancePicker: View {
             SectionLabel(text: "WYGLĄD")
             HStack(spacing: Spacing.s12) {
                 ForEach(Appearance.allCases) { appearance in
-                    AppearanceOption(appearance: appearance, isSelected: appearance == selection) {
-                        selection = appearance
-                    }
+                    AppearanceOption(appearance: appearance, selection: $selection)
                 }
             }
             .padding(Spacing.s14)
