@@ -63,7 +63,7 @@ private struct FeaturedTripCard: View {
             }
             .clipShape(shape)
             .contentShape(shape)
-            .shadow(color: Color(red: 0.369, green: 0.227, blue: 0.314).opacity(0.22), radius: 15, y: 14)
+            .shadow(color: .cardShadow.opacity(0.22), radius: 15, y: 14)
             .accessibilityElement(children: .combine)
     }
 }

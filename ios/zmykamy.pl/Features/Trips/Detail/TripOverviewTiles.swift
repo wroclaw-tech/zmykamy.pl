@@ -16,7 +16,7 @@ struct TripWeatherTile: View {
     let calendar: Calendar
 
     private static let gradient = LinearGradient(
-        colors: [Color(red: 0.353, green: 0.663, blue: 0.941), Color(red: 0.184, green: 0.498, blue: 0.847)],
+        colors: [.weatherSkyTop, .weatherSkyBottom],
         startPoint: UnitPoint(x: 0.33, y: 0),
         endPoint: UnitPoint(x: 0.67, y: 1)
     )
@@ -177,7 +177,7 @@ struct TripPlaceTile: View {
             .frame(maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, minHeight: 183)
-        .background(.neutralWhite, in: .rect(cornerRadius: 28))
+        .background(.surfaceCard, in: .rect(cornerRadius: 28))
         .clipShape(.rect(cornerRadius: 28))
     }
 }

@@ -19,6 +19,6 @@ struct ListCard<Content: View>: View {
                 }
             }
         }
-        .background(.neutralWhite, in: .rect(cornerRadius: cornerRadius))
+        .background(.surfaceCard, in: .rect(cornerRadius: cornerRadius))
     }
 }

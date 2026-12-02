@@ -59,7 +59,7 @@ struct NoteFormView: View {
                             .textInputAutocapitalization(.sentences)
                     }
                     .padding(Spacing.s16)
-                    .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+                    .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
 
                     ListCard {
                         HStack(spacing: Spacing.s12) {

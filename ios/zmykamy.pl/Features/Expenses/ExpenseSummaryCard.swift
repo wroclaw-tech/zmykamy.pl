@@ -55,7 +55,7 @@ struct ExpenseSummaryCard: View {
             balanceBox
         }
         .padding(Spacing.s20)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
     }
 
     private var payersBar: some View {
@@ -101,7 +101,7 @@ struct ExpenseSummaryCard: View {
                 .foregroundStyle(.neutralWhite)
                 .padding(.horizontal, Spacing.s16)
                 .frame(height: 40)
-                .background(.neutralInk, in: .capsule)
+                .background(.fillButtonDark, in: .capsule)
             }
             .buttonStyle(.plain)
         }

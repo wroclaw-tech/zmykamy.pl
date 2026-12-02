@@ -53,7 +53,7 @@ private struct PackingSummary: View {
         }
         .padding(Spacing.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.lg))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.lg))
     }
 }
 
@@ -183,7 +183,7 @@ private struct AssigneeOverview: View {
                                         .typography(.captionBadge)
                                         .foregroundStyle(.neutralInk)
                                         .frame(width: 20, height: 20)
-                                        .background(.neutralWhite, in: .circle)
+                                        .background(.surfaceCard, in: .circle)
                                         .offset(x: 4, y: 4)
                                 }
                             Text(member.userId == viewerID ? "Ty" : member.name)

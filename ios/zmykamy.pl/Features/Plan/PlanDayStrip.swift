@@ -70,7 +70,7 @@ struct PlanDayStrip: View {
                 }
             }
             .frame(width: 50, height: 77)
-            .background(isSelected ? theme.accent : .neutralWhite, in: .rect(cornerRadius: Radius.md))
+            .background(isSelected ? theme.accent : .surfaceCard, in: .rect(cornerRadius: Radius.md))
         }
         .buttonStyle(.plain)
         .accessibilityLabel(accessibilityLabel(for: day))

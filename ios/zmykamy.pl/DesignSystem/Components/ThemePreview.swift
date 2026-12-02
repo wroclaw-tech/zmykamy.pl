@@ -7,14 +7,14 @@ struct ThemePreview: View {
     var body: some View {
         HStack(spacing: -size / 4) {
             dot(theme?.accent ?? .neutralGray3)
-            dot(theme?.accentTint ?? Color(red: 0.898, green: 0.898, blue: 0.918))
+            dot(theme?.accentTint ?? .neutralGray4)
         }
     }
 
     private func dot(_ color: Color) -> some View {
         Circle()
             .fill(color)
-            .overlay { Circle().strokeBorder(.neutralWhite, lineWidth: 2) }
+            .overlay { Circle().strokeBorder(.surfaceCard, lineWidth: 2) }
             .frame(width: size, height: size)
     }
 }

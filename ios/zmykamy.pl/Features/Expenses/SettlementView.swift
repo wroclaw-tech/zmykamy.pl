@@ -98,7 +98,7 @@ struct SettlementView: View {
                     Button { isShowingPayment = true } label: {
                         heroButtonLabel("Zapłać", image: .payments)
                             .typography(.headline)
-                            .foregroundStyle(theme.accentStrong)
+                            .foregroundStyle(theme.accentDeep)
                             .frame(maxWidth: .infinity)
                             .frame(height: 48)
                             .background(.neutralWhite, in: .capsule)
@@ -121,7 +121,7 @@ struct SettlementView: View {
         }
         .padding(Spacing.s20)
         .background(
-            LinearGradient(colors: [theme.accent, theme.accentStrong], startPoint: .topLeading, endPoint: .bottomTrailing),
+            LinearGradient(colors: [theme.accent, theme.accentDeep], startPoint: .topLeading, endPoint: .bottomTrailing),
             in: .rect(cornerRadius: Radius.xl)
         )
         .shadow(color: theme.accent.opacity(0.3), radius: 16, y: 8)
@@ -183,7 +183,7 @@ struct SettlementView: View {
         }
         .padding(Spacing.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.lg))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.lg))
     }
 
     private func progressDescription(_ settlement: Settlement) -> String {

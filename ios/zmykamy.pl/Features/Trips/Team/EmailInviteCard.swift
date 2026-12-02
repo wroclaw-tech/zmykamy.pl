@@ -40,7 +40,7 @@ struct EmailInviteCard: View {
         }
         .padding(Spacing.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
     }
 
     private var field: some View {

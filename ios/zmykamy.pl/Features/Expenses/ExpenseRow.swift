@@ -34,7 +34,7 @@ struct ExpenseRow: View {
                         name: expense.paidBy.name,
                         isViewer: expense.paidBy.userId == userID,
                         size: 18,
-                        borderColor: .neutralWhite
+                        borderColor: .surfaceCard
                     )
                     .offset(x: 4, y: 4)
                 }

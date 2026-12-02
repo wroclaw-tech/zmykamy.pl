@@ -5,56 +5,63 @@ struct Theme: Identifiable, Hashable {
     let name: String
     let accent: Color
     let accentStrong: Color
+    let accentDeep: Color
     let accentTint: Color
     let background: Color
 
     static let ocean = Theme(
         id: "ocean",
         name: "Ocean",
-        accent: Color(red: 0.122, green: 0.373, blue: 0.82),
-        accentStrong: Color(red: 0.102, green: 0.302, blue: 0.659),
-        accentTint: Color(red: 0.902, green: 0.933, blue: 0.988),
-        background: Color(red: 0.961, green: 0.949, blue: 0.922)
+        accent: Color(light: 0x1F5FD1, dark: 0x4A86F0),
+        accentStrong: Color(light: 0x1A4DA8, dark: 0x7EA9F7),
+        accentDeep: Color(hex: 0x1A4DA8),
+        accentTint: Color(light: 0xE6EEFC, dark: 0x14213A),
+        background: Color(light: 0xF5F2EB, dark: 0x0E1118)
     )
     static let slonce = Theme(
         id: "slonce",
         name: "Słońce",
-        accent: Color(red: 0.902, green: 0.706, blue: 0),
-        accentStrong: Color(red: 0.702, green: 0.353, blue: 0),
-        accentTint: Color(red: 0.969, green: 0.961, blue: 0.737),
-        background: Color(red: 0.98, green: 0.976, blue: 0.933)
+        accent: Color(light: 0xE6B400, dark: 0xF0C419),
+        accentStrong: Color(light: 0xB35A00, dark: 0xF5A64A),
+        accentDeep: Color(hex: 0xB35A00),
+        accentTint: Color(light: 0xF7F5BC, dark: 0x2E2A12),
+        background: Color(light: 0xFAF9EE, dark: 0x14130C)
     )
     static let terakota = Theme(
         id: "terakota",
         name: "Terakota",
-        accent: Color(red: 0.898, green: 0.318, blue: 0.165),
-        accentStrong: Color(red: 0.788, green: 0.263, blue: 0.102),
-        accentTint: Color(red: 0.992, green: 0.929, blue: 0.906),
-        background: Color(red: 0.949, green: 0.949, blue: 0.969)
+        accent: Color(light: 0xE5512A, dark: 0xF2704D),
+        accentStrong: Color(light: 0xC9431A, dark: 0xF59273),
+        accentDeep: Color(hex: 0xC9431A),
+        accentTint: Color(light: 0xFDEDE7, dark: 0x3A1D14),
+        background: Color(light: 0xF2F2F7, dark: 0x140F0E)
     )
     static let las = Theme(
         id: "las",
         name: "Las",
-        accent: Color(red: 0.278, green: 0.502, blue: 0.18),
-        accentStrong: Color(red: 0.2, green: 0.369, blue: 0.125),
-        accentTint: Color(red: 0.902, green: 0.941, blue: 0.875),
-        background: Color(red: 0.953, green: 0.957, blue: 0.933)
+        accent: Color(light: 0x47802E, dark: 0x6BA550),
+        accentStrong: Color(light: 0x335E20, dark: 0x98C482),
+        accentDeep: Color(hex: 0x335E20),
+        accentTint: Color(light: 0xE6F0DF, dark: 0x1C2C16),
+        background: Color(light: 0xF3F4EE, dark: 0x0F130D)
     )
     static let malina = Theme(
         id: "malina",
         name: "Malina",
-        accent: Color(red: 0.839, green: 0.2, blue: 0.424),
-        accentStrong: Color(red: 0.69, green: 0.141, blue: 0.341),
-        accentTint: Color(red: 0.988, green: 0.906, blue: 0.937),
-        background: Color(red: 0.98, green: 0.961, blue: 0.949)
+        accent: Color(light: 0xD6336C, dark: 0xE5598C),
+        accentStrong: Color(light: 0xB02457, dark: 0xEE86AE),
+        accentDeep: Color(hex: 0xB02457),
+        accentTint: Color(light: 0xFCE7EF, dark: 0x3A1626),
+        background: Color(light: 0xFAF5F2, dark: 0x140E11)
     )
     static let sliwka = Theme(
         id: "sliwka",
         name: "Śliwka",
-        accent: Color(red: 0.416, green: 0.247, blue: 0.82),
-        accentStrong: Color(red: 0.333, green: 0.192, blue: 0.69),
-        accentTint: Color(red: 0.933, green: 0.91, blue: 0.988),
-        background: Color(red: 0.965, green: 0.953, blue: 0.98)
+        accent: Color(light: 0x6A3FD1, dark: 0x8E6AE8),
+        accentStrong: Color(light: 0x5531B0, dark: 0xB39CF2),
+        accentDeep: Color(hex: 0x5531B0),
+        accentTint: Color(light: 0xEEE8FC, dark: 0x26194A),
+        background: Color(light: 0xF6F3FA, dark: 0x110E18)
     )
 
     static let all: [Theme] = [.ocean, .slonce, .terakota, .las, .malina, .sliwka]

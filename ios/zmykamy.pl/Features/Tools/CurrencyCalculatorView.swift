@@ -54,7 +54,7 @@ struct CurrencyCalculatorView: View {
                                     .typography(.subheadEmphasis)
                                     .lineLimit(1).minimumScaleFactor(0.6)
                                     .frame(maxWidth: .infinity).frame(height: 34)
-                                    .background(.neutralWhite, in: .capsule)
+                                    .background(.surfaceCard, in: .capsule)
                             }.buttonStyle(.plain)
                         }
                     }
@@ -67,7 +67,7 @@ struct CurrencyCalculatorView: View {
                                     } else { Text(key).typography(.title3) }
                                 }
                                 .frame(maxWidth: .infinity).frame(height: 50)
-                                .background(key == "⌫" ? Color.alphaFill : .neutralWhite, in: .rect(cornerRadius: Radius.md))
+                                .background(key == "⌫" ? Color.alphaFill : .surfaceCard, in: .rect(cornerRadius: Radius.md))
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(key == "⌫" ? "Usuń ostatnią cyfrę" : key)

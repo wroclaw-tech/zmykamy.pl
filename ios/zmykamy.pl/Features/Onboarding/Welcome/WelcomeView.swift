@@ -70,7 +70,7 @@ private struct PhotoCollage: View {
 
             ShowcaseBadge(
                 text: "Bartek → Ola · 120 zł",
-                icon: .avatar("B", Color(red: 0.478, green: 0.353, blue: 0.878))
+                icon: .avatar("B", .avatar5)
             )
             .offset(x: 75, y: -43)
 
@@ -106,7 +106,7 @@ private struct FeatureCard: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .padding(Spacing.s14)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.lg))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.lg))
     }
 }
 

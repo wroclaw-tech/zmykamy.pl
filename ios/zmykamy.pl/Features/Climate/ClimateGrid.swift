@@ -37,7 +37,7 @@ private struct ClimateTile: View {
             .clipShape(shape)
             .background {
                 if isSelected {
-                    RoundedRectangle(cornerRadius: 27).fill(.neutralWhite).padding(-3)
+                    RoundedRectangle(cornerRadius: 27).fill(.surfaceCard).padding(-3)
                 }
             }
             .background {

@@ -73,7 +73,7 @@ struct ProfileView: View {
                 }
                 .padding(.horizontal, Spacing.s8)
                 .padding(.vertical, Spacing.s16)
-                .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+                .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
 
                 Button {
                 } label: {
@@ -145,7 +145,7 @@ struct ProfileView: View {
                     .foregroundStyle(.statusDanger)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, Spacing.s16)
-                    .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+                    .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)

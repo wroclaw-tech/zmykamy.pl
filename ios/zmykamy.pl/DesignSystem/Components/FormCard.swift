@@ -18,7 +18,7 @@ struct FormCard<Trailing: View, Content: View>: View {
         }
         .padding(Spacing.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.lg))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.lg))
     }
 }
 
