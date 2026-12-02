@@ -60,6 +60,8 @@ struct AppSettingsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.s24) {
+                AppearancePicker()
+
                 FormSection(
                     title: "OGÓLNE",
                     footnote: "Waluta domyślna podpowiada się przy tworzeniu nowego wyjazdu.",
