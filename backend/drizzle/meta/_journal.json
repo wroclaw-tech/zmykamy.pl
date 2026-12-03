@@ -113,6 +113,13 @@
       "when": 1795019052688,
       "tag": "0015_shocking_exodus",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1796228786908,
+      "tag": "0016_remove-unused-user-settings",
+      "breakpoints": true
     }
   ]
 }

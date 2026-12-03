@@ -248,7 +248,6 @@ struct TripOverviewView: View {
     private var tools: some View {
         let pinned = (documents.notes(for: trip) ?? []).filter(\.pinned)
         let documentCount = documents.documents(for: trip)?.count ?? 0
-        let noteCount = documents.notes(for: trip)?.count ?? 0
         let progress = trips.progress[trip.id]
         return VStack(alignment: .leading, spacing: Spacing.s12) {
             if !pinned.isEmpty {
@@ -270,37 +269,11 @@ struct TripOverviewView: View {
                 ) {
                     PackingView(trip: trip, user: user)
                 }
-                ToolTile(icon: .howToVote, title: "Głosowania", subtitle: progress.map(pollsSubtitle)) {
-                    PollsView(trip: trip, user: user)
-                }
-            }
-            HStack(spacing: Spacing.s12) {
-                ToolTile(
-                    icon: .checkCircle,
-                    title: "Do zrobienia",
-                    subtitle: progress.map { "\($0.tasks.doneCount) z \($0.tasks.totalCount)" }
-                ) {
-                    TasksView(trip: trip, user: user)
-                }
-                ToolTile(
-                    icon: .eventNote,
-                    title: "Notatki",
-                    subtitle: PolishPlural.form(noteCount, one: "1 notatka", few: "\(noteCount) notatki", many: "\(noteCount) notatek")
-                ) {
-                    NotesView(trip: trip, user: user)
-                }
-                ToolTile(icon: .currencyExchange, title: "Narzędzia", subtitle: "Waluty i jednostki") {
+                ToolTile(icon: .moreHoriz, title: "Wszystkie", subtitle: "Narzędzia") {
                     ToolsView(trip: trip, user: user)
                 }
             }
         }
-    }
-
-    private func pollsSubtitle(_ progress: TripProgress) -> String {
-        if progress.polls.awaitingMyVoteCount > 0 {
-            return "Brak głosu"
-        }
-        return progress.polls.openCount > 0 ? "\(progress.polls.openCount) otwarte" : "Brak otwartych"
     }
 
     private func delete() {
