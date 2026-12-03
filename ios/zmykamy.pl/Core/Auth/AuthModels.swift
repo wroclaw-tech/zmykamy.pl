@@ -14,10 +14,6 @@ nonisolated struct AuthUser: Codable, Equatable, Identifiable, Sendable {
     var phone: String? = nil
     var blikPhone: String? = nil
     var iban: String? = nil
-    var language: String? = nil
-    var defaultCurrency: String? = nil
-    var dateFormat: String? = nil
-    var weekStart: String? = nil
 }
 
 nonisolated struct AuthSessionInfo: Codable, Equatable, Sendable {
@@ -56,10 +52,6 @@ nonisolated struct UpdateUserRequest: Encodable, Equatable, Sendable {
     var blikPhone: String??
     var iban: String??
     var themePalette: String??
-    var language: String??
-    var defaultCurrency: String??
-    var dateFormat: String??
-    var weekStart: String??
 
     var isEmpty: Bool {
         self == UpdateUserRequest()

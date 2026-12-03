@@ -5,21 +5,14 @@ import { bearer } from "better-auth/plugins";
 import { db } from "../db";
 import * as schema from "../db/schema";
 import {
-  DATE_FORMATS,
-  LANGUAGES,
   THEME_PALETTES,
-  WEEK_STARTS,
   blikPhoneSchema,
-  currencySchema,
-  dateFormatSchema,
   ibanSchema,
-  languageSchema,
   personNameSchema,
   phoneSchema,
   termsVersionSchema,
   themePaletteSchema,
   userNameSchema,
-  weekStartSchema,
 } from "../schemas/user";
 import { getDeviceName } from "./device-name";
 import { getIpLocation } from "./geolocation";
@@ -92,30 +85,6 @@ export const auth = betterAuth({
         type: "date",
         required: false,
         input: false,
-      },
-      language: {
-        type: [...LANGUAGES],
-        required: false,
-        defaultValue: "pl",
-        validator: { input: languageSchema },
-      },
-      defaultCurrency: {
-        type: "string",
-        required: false,
-        defaultValue: "PLN",
-        validator: { input: currencySchema },
-      },
-      dateFormat: {
-        type: [...DATE_FORMATS],
-        required: false,
-        defaultValue: "dd.MM.yyyy",
-        validator: { input: dateFormatSchema },
-      },
-      weekStart: {
-        type: [...WEEK_STARTS],
-        required: false,
-        defaultValue: "monday",
-        validator: { input: weekStartSchema },
       },
     },
   },

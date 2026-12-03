@@ -46,10 +46,6 @@ Some endpoints are rate limited with fixed windows shared by all instances (stor
   - `blikPhone` — `+48` number for BLIK transfers, normalized to E.164, or `null`
   - `iban` — checksum-validated, stored without spaces in uppercase, or `null`
   - `themePalette` — `ocean`, `beach`, `cities`, `mountains`, `tropics`, `festivals` or `null`
-  - `language` — `pl` (default), `en`
-  - `defaultCurrency` — ISO 4217 code, default `PLN`
-  - `dateFormat` — `dd.MM.yyyy` (default), `yyyy-MM-dd`, `dd/MM/yyyy`, `MM/dd/yyyy`
-  - `weekStart` — `monday` (default), `sunday`
   - `termsVersion` — stamps `termsAcceptedAt`
 
 ### Security

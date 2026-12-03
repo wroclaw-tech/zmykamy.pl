@@ -21,12 +21,6 @@ export const user = pgTable("user", {
   }),
   termsVersion: text("terms_version"),
   termsAcceptedAt: timestamp("terms_accepted_at"),
-  language: text("language", { enum: ["pl", "en"] }).default("pl"),
-  defaultCurrency: text("default_currency").default("PLN"),
-  dateFormat: text("date_format", {
-    enum: ["dd.MM.yyyy", "yyyy-MM-dd", "dd/MM/yyyy", "MM/dd/yyyy"],
-  }).default("dd.MM.yyyy"),
-  weekStart: text("week_start", { enum: ["monday", "sunday"] }).default("monday"),
 });
 
 export const session = pgTable(

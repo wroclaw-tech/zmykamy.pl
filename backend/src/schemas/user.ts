@@ -8,9 +8,6 @@ export const THEME_PALETTES = [
   "tropics",
   "festivals",
 ] as const;
-export const LANGUAGES = ["pl", "en"] as const;
-export const DATE_FORMATS = ["dd.MM.yyyy", "yyyy-MM-dd", "dd/MM/yyyy", "MM/dd/yyyy"] as const;
-export const WEEK_STARTS = ["monday", "sunday"] as const;
 
 const SUPPORTED_CURRENCIES = new Set(Intl.supportedValuesOf("currency"));
 
@@ -46,11 +43,8 @@ export const ibanSchema = z
   .refine((iban) => IBAN_PATTERN.test(iban) && hasValidIbanChecksum(iban), "Invalid IBAN");
 export const themePaletteSchema = z.enum(THEME_PALETTES);
 export const termsVersionSchema = z.string().trim().min(1).max(32);
-export const languageSchema = z.enum(LANGUAGES);
 export const currencySchema = z
   .string()
   .trim()
   .toUpperCase()
   .refine((currency) => SUPPORTED_CURRENCIES.has(currency), "Unsupported currency");
-export const dateFormatSchema = z.enum(DATE_FORMATS);
-export const weekStartSchema = z.enum(WEEK_STARTS);
