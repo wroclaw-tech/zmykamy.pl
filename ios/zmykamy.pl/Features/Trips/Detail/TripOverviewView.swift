@@ -14,7 +14,7 @@ private struct TripHeader: View {
             .frame(height: 330)
             .overlay(alignment: .bottom) {
                 LinearGradient(
-                    colors: [Color(red: 0.157, green: 0.086, blue: 0.125).opacity(0), Color(red: 0.157, green: 0.086, blue: 0.125).opacity(0.6)],
+                    colors: [.coverScrim.opacity(0), .coverScrim.opacity(0.6)],
                     startPoint: .top,
                     endPoint: .bottom
                 )
@@ -97,7 +97,7 @@ private struct CountdownCard: View {
         .padding(.horizontal, 20)
         .padding(.vertical, Spacing.s12)
         .frame(minHeight: 94)
-        .background(.neutralWhite, in: .rect(cornerRadius: 28))
+        .background(.surfaceCard, in: .rect(cornerRadius: 28))
         .shadow(color: .neutralBlack.opacity(0.08), radius: 15, y: 10)
         .accessibilityElement(children: .combine)
     }
@@ -151,7 +151,7 @@ struct ToolTile<Destination: View>: View {
             }
             .padding(isLarge ? Spacing.s16 : Spacing.s14)
             .frame(maxWidth: .infinity, minHeight: isLarge ? 122 : 108, alignment: .leading)
-            .background(.neutralWhite, in: .rect(cornerRadius: cornerRadius))
+            .background(.surfaceCard, in: .rect(cornerRadius: cornerRadius))
             .contentShape(.rect(cornerRadius: cornerRadius))
         }
         .buttonStyle(.plain)
@@ -204,6 +204,7 @@ struct TripOverviewView: View {
                         Image(.moreHoriz)
                     }
                     .accessibilityLabel("Więcej")
+                    .tint(Color(light: theme.accent, dark: .neutralWhite))
                     .disabled(isDeleting)
                 }
             }

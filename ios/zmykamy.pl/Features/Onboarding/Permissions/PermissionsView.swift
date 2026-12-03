@@ -84,7 +84,7 @@ private struct PermissionCard<Preview: View>: View {
             PermissionButton(status: status, onRequest: onRequest)
         }
         .padding(Spacing.s16)
-        .background(.neutralWhite, in: .rect(cornerRadius: 28))
+        .background(.surfaceCard, in: .rect(cornerRadius: 28))
     }
 }
 
@@ -173,7 +173,7 @@ struct PermissionsView: View {
             }
             .buttonStyle(.glassProminent)
             .controlSize(.extraLarge)
-            .tint(.neutralInk)
+            .tint(.fillButtonDark)
             .padding(.horizontal, Spacing.gutter)
         }
         .background { theme.background.ignoresSafeArea() }

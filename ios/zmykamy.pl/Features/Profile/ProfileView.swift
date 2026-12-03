@@ -85,7 +85,7 @@ struct ProfileView: View {
                 }
                 .padding(.horizontal, Spacing.s8)
                 .padding(.vertical, Spacing.s16)
-                .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+                .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
 
                 if let onlyDebt = debts.first, debts.count == 1 {
                     NavigationLink {
@@ -146,7 +146,7 @@ struct ProfileView: View {
                     .foregroundStyle(.statusDanger)
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, Spacing.s16)
-                    .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+                    .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
                     .contentShape(.rect)
                 }
                 .buttonStyle(.plain)

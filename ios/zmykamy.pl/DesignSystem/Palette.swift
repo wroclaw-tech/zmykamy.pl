@@ -1,32 +1,41 @@
 import SwiftUI
 
 extension ShapeStyle where Self == Color {
-    static var neutralInk: Color { Color(red: 0.11, green: 0.11, blue: 0.118) }
-    static var neutralInk2: Color { Color(red: 0.235, green: 0.235, blue: 0.263) }
-    static var neutralGray: Color { Color(red: 0.424, green: 0.424, blue: 0.439) }
-    static var neutralGray2: Color { Color(red: 0.557, green: 0.557, blue: 0.576) }
-    static var neutralGray3: Color { Color(red: 0.78, green: 0.78, blue: 0.8) }
-    static var neutralWhite: Color { Color(red: 1, green: 1, blue: 1) }
-    static var neutralBlack: Color { Color(red: 0, green: 0, blue: 0) }
+    static var neutralInk: Color { Color(light: 0x1C1C1E, dark: 0xF5F5F7) }
+    static var neutralInk2: Color { Color(light: 0x3C3C43, dark: 0xD1D1D6) }
+    static var neutralGray: Color { Color(light: 0x6C6C70, dark: 0xA1A1A6) }
+    static var neutralGray2: Color { Color(light: 0x8E8E93, dark: 0x8E8E93) }
+    static var neutralGray3: Color { Color(light: 0xC7C7CC, dark: 0x48484A) }
+    static var neutralGray4: Color { Color(light: 0xE5E5EA, dark: 0x2C2C2E) }
+    static var neutralWhite: Color { Color(hex: 0xFFFFFF) }
+    static var neutralBlack: Color { Color(hex: 0x000000) }
 
-    static var alphaFill: Color { Color(red: 0.471, green: 0.471, blue: 0.502, opacity: 0.12) }
-    static var alphaScrim: Color { Color(red: 0, green: 0, blue: 0, opacity: 0.28) }
-    static var alphaSeparator: Color { Color(red: 0.235, green: 0.235, blue: 0.263, opacity: 0.10) }
+    static var surfaceCard: Color { Color(light: 0xFFFFFF, dark: 0x1C1C1E) }
+    static var fillButtonDark: Color { Color(light: 0x1C1C1E, dark: 0x3A3A3C) }
 
-    static var statusSuccess: Color { Color(red: 0.122, green: 0.541, blue: 0.298) }
-    static var statusSuccessTint: Color { Color(red: 0.902, green: 0.969, blue: 0.933) }
-    static var statusInfo: Color { Color(red: 0.039, green: 0.424, blue: 0.859) }
-    static var statusInfoTint: Color { Color(red: 0.91, green: 0.945, blue: 1) }
-    static var statusAI: Color { Color(red: 0.416, green: 0.294, blue: 0.878) }
-    static var statusAITint: Color { Color(red: 0.945, green: 0.925, blue: 1) }
-    static var statusWarning: Color { Color(red: 0.478, green: 0.325, blue: 0) }
-    static var statusWarningTint: Color { Color(red: 1, green: 0.957, blue: 0.851) }
-    static var statusDanger: Color { Color(red: 0.788, green: 0.263, blue: 0.102) }
+    static var alphaFill: Color { Color(light: Color(hex: 0x787880, opacity: 0.12), dark: Color(hex: 0x787880, opacity: 0.36)) }
+    static var alphaScrim: Color { Color(light: Color(hex: 0x000000, opacity: 0.28), dark: Color(hex: 0x000000, opacity: 0.5)) }
+    static var alphaSeparator: Color { Color(light: Color(hex: 0x3C3C43, opacity: 0.10), dark: Color(hex: 0x545458, opacity: 0.45)) }
 
-    static var avatar1: Color { Color(red: 0.898, green: 0.318, blue: 0.165) }
-    static var avatar2: Color { Color(red: 0.122, green: 0.373, blue: 0.82) }
-    static var avatar3: Color { Color(red: 0.122, green: 0.541, blue: 0.298) }
-    static var avatar4: Color { Color(red: 0.761, green: 0.255, blue: 0.478) }
-    static var avatar5: Color { Color(red: 0.478, green: 0.353, blue: 0.878) }
-    static var avatar6: Color { Color(red: 0.659, green: 0.455, blue: 0.047) }
+    static var statusSuccess: Color { Color(light: 0x1F8A4C, dark: 0x3CCB7F) }
+    static var statusSuccessTint: Color { Color(light: 0xE6F7EE, dark: 0x123524) }
+    static var statusInfo: Color { Color(light: 0x0A6CDB, dark: 0x4DA3FF) }
+    static var statusInfoTint: Color { Color(light: 0xE8F1FF, dark: 0x10294A) }
+    static var statusAI: Color { Color(light: 0x6A4BE0, dark: 0x9B84FF) }
+    static var statusAITint: Color { Color(light: 0xF1ECFF, dark: 0x251C4A) }
+    static var statusWarning: Color { Color(light: 0x7A5300, dark: 0xF0B429) }
+    static var statusWarningTint: Color { Color(light: 0xFFF4D9, dark: 0x3A2D0A) }
+    static var statusDanger: Color { Color(light: 0xC9431A, dark: 0xFF7A55) }
+
+    static var avatar1: Color { Color(hex: 0xE5512A) }
+    static var avatar2: Color { Color(hex: 0x1F5FD1) }
+    static var avatar3: Color { Color(hex: 0x1F8A4C) }
+    static var avatar4: Color { Color(hex: 0xC2417A) }
+    static var avatar5: Color { Color(hex: 0x7A5AE0) }
+    static var avatar6: Color { Color(hex: 0xA8740C) }
+
+    static var weatherSkyTop: Color { Color(hex: 0x5AA9F0) }
+    static var weatherSkyBottom: Color { Color(hex: 0x2F7FD8) }
+    static var coverScrim: Color { Color(hex: 0x281620) }
+    static var cardShadow: Color { Color(hex: 0x5E3A50) }
 }

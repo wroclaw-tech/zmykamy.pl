@@ -62,7 +62,7 @@ private struct SocialButton: View {
             }
             .foregroundStyle(isDark ? .neutralWhite : .neutralInk)
             .frame(maxWidth: .infinity, minHeight: 50)
-            .background(isDark ? .neutralBlack : .neutralWhite, in: .capsule)
+            .background(isDark ? .neutralBlack : .surfaceCard, in: .capsule)
             .contentShape(.capsule)
         }
         .buttonStyle(.plain)
@@ -212,7 +212,7 @@ struct AuthView: View {
                     .onSubmit(submit)
             }
         }
-        .background(.neutralWhite.opacity(0.8), in: .rect(cornerRadius: Radius.md))
+        .background(.surfaceCard.opacity(0.8), in: .rect(cornerRadius: Radius.md))
     }
 
     private var submitButton: some View {

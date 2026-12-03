@@ -269,7 +269,7 @@ struct ExpenseFormView: View {
         .padding(.leading, Spacing.s16)
         .padding(.trailing, 10)
         .frame(height: 52)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.md))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.md))
     }
 
     private var detailsRow: some View {
@@ -313,7 +313,7 @@ struct ExpenseFormView: View {
             .padding(.leading, Spacing.s14)
             .padding(.trailing, Spacing.s8)
             .frame(height: 42)
-            .background(.neutralWhite, in: .capsule)
+            .background(.surfaceCard, in: .capsule)
         }
         .buttonStyle(.plain)
     }
@@ -495,7 +495,7 @@ struct ExpenseFormView: View {
             .padding(.leading, 5)
             .padding(.trailing, Spacing.s14)
             .frame(height: 42)
-            .background(isSelected ? theme.accent : .neutralWhite, in: .capsule)
+            .background(isSelected ? theme.accent : .surfaceCard, in: .capsule)
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isSelected ? .isSelected : [])

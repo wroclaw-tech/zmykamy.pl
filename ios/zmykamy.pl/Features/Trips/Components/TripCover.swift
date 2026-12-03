@@ -7,7 +7,7 @@ struct TripCover: View {
 
     var body: some View {
         let gradient = LinearGradient(
-            colors: [theme.accentTint, theme.accent, theme.accentStrong],
+            colors: [theme.accentTint, theme.accent, theme.accentDeep],
             startPoint: .topLeading,
             endPoint: .bottomTrailing
         )

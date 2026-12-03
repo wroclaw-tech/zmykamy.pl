@@ -3,6 +3,7 @@ import SwiftUI
 struct RootView: View {
     @Environment(AuthStore.self) private var auth
     @AppStorage("selectedClimate") private var selectedClimate: VacationClimate?
+    @AppStorage(Appearance.storageKey) private var appearance = Appearance.system
 
     private var theme: Theme {
         let userClimate = auth.user?.themePalette.flatMap(VacationClimate.init(rawValue:))
@@ -25,6 +26,7 @@ struct RootView: View {
         .animation(.smooth, value: auth.state)
         .environment(\.theme, theme)
         .tint(theme.accent)
+        .preferredColorScheme(appearance.colorScheme)
         .task { await auth.restore() }
     }
 }

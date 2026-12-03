@@ -70,7 +70,7 @@ struct PayTransferSheet: View {
             }
         }
         .padding(Spacing.s16)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
     }
 
     private func amountForCopy(_ minorUnits: Int) -> String {

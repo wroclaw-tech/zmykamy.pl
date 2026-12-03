@@ -158,7 +158,7 @@ private struct OpenPollCard: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.xxl))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.xxl))
     }
 }
 
@@ -212,7 +212,7 @@ private struct ResolvedPollCard: View {
         .padding(.horizontal, 18)
         .padding(.vertical, Spacing.s16)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
     }
 }
 
@@ -308,7 +308,7 @@ struct PollsView: View {
                         .foregroundStyle(.neutralWhite)
                         .frame(maxWidth: .infinity)
                         .frame(height: 50)
-                        .background(.neutralInk, in: .capsule)
+                        .background(.fillButtonDark, in: .capsule)
                     }
                     .buttonStyle(.plain)
                 }

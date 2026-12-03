@@ -46,7 +46,7 @@ struct MemberAvatarStack: View {
     let members: [TripMember]
     let viewerID: String
     var size: CGFloat = 26
-    var borderColor: Color = .neutralWhite
+    var borderColor: Color = .surfaceCard
     @Environment(\.theme) private var theme
 
     var body: some View {

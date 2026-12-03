@@ -13,7 +13,7 @@ struct ConversionCard<Source: View, Target: View>: View {
             target.frame(minHeight: 84)
         }
         .padding(.horizontal, Spacing.s14)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
         .overlay {
             HStack(spacing: Spacing.s8) {
                 Rectangle().fill(.alphaSeparator).frame(height: 0.5)

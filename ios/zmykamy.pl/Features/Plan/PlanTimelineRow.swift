@@ -111,7 +111,7 @@ struct PlanTimelineRow: View {
             .foregroundStyle(.neutralGray)
             .padding(.horizontal, Spacing.s12)
             .frame(height: 30)
-            .background(.neutralWhite, in: .capsule)
+            .background(.surfaceCard, in: .capsule)
         }
         .buttonStyle(.plain)
     }
@@ -134,7 +134,7 @@ struct PlanTimelineRow: View {
         }
         .padding(Spacing.s14)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.md))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.md))
         .overlay {
             if isTravelling {
                 RoundedRectangle(cornerRadius: Radius.md)

@@ -20,7 +20,7 @@ private struct FilterChip: View {
         .padding(.leading, 10)
         .padding(.trailing, Spacing.s14)
         .padding(.vertical, Spacing.s8)
-        .background(isActive ? AnyShapeStyle(theme.accent) : AnyShapeStyle(.neutralWhite), in: .capsule)
+        .background(isActive ? AnyShapeStyle(theme.accent) : AnyShapeStyle(.surfaceCard), in: .capsule)
         .contentShape(.capsule)
     }
 }
@@ -184,7 +184,7 @@ struct InspirationView: View {
         }
         .padding(18)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(.neutralWhite, in: .rect(cornerRadius: Radius.xl))
+        .background(.surfaceCard, in: .rect(cornerRadius: Radius.xl))
         .animation(.smooth, value: selected)
     }
 

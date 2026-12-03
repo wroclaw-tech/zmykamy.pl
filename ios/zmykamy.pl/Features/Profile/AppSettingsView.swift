@@ -11,7 +11,7 @@ struct AppSettingsView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: Spacing.s8) {
-                SectionLabel(text: "WYGLĄD")
+                AppearancePicker()
                 ListCard(separatorInset: 62) {
                     SettingsRow(icon: .palette, title: "Kolorystyka", value: theme.name) {
                         ThemeSettingsView(current: currentClimate)
