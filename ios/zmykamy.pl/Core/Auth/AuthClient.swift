@@ -3,6 +3,7 @@ import Foundation
 /// Minimal client for the Better Auth endpoints the app uses, authenticated with the `bearer` plugin.
 nonisolated final class AuthClient: Sendable {
     static let minPasswordLength = 8
+    static let resetCodeLength = 6
 
     private let baseURL: URL
     private let session: URLSession
@@ -56,6 +57,16 @@ nonisolated final class AuthClient: Sendable {
         let payload = try decode(AuthTokenResponse.self, from: body)
         guard let newToken = rotatedToken(in: response) ?? payload.token else { return nil }
         return StoredSession(token: newToken, user: payload.user)
+    }
+
+    /// Succeeds the same way whether or not the address has an account.
+    func requestPasswordReset(_ request: RequestPasswordResetRequest) async throws(AuthError) {
+        _ = try await send("email-otp/request-password-reset", method: "POST", body: request)
+    }
+
+    /// Sets a new password with the e-mailed code. Signs out every device and doesn't start a session.
+    func resetPassword(_ request: ResetPasswordRequest) async throws(AuthError) {
+        _ = try await send("email-otp/reset-password", method: "POST", body: request)
     }
 
     func listSessions(token: String) async throws(AuthError) -> [DeviceSession] {
