@@ -1,6 +1,6 @@
 import Foundation
 
-struct InspirationDestination: Identifiable, Equatable {
+struct InspirationDestination: Equatable {
     let name: String
     let country: String
     let latitude: Double
@@ -10,8 +10,6 @@ struct InspirationDestination: Identifiable, Equatable {
     let bestMonths: Set<Int>
     let highs: [Int]
     let tags: [String]
-
-    var id: String { name }
 
     func high(in month: Int) -> Int {
         highs[month - 1]

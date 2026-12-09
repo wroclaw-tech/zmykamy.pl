@@ -1,6 +1,6 @@
 import SwiftUI
 
-struct GlobeRotation: Equatable {
+struct GlobeRotation {
     var longitude: Double
     var latitude: Double
 

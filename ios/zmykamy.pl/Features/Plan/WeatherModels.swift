@@ -53,7 +53,7 @@ nonisolated struct TypicalWeather: Codable, Equatable, Sendable {
     }
 }
 
-nonisolated struct TripWeather: Codable, Equatable, Sendable {
+nonisolated struct TripWeather: Codable, Sendable {
     let days: [DayWeather]
     let current: CurrentWeather?
     let typical: TypicalWeather?
@@ -125,7 +125,7 @@ nonisolated enum WeatherFormat {
 }
 
 /// Weather grouped from WMO codes, as Open-Meteo reports them.
-nonisolated enum WeatherCondition: Equatable, Sendable {
+nonisolated enum WeatherCondition: Sendable {
     case clear, partlyCloudy, cloudy, fog, rain, snow, thunderstorm
 
     init(code: Int) {

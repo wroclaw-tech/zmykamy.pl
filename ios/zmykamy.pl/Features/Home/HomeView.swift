@@ -64,7 +64,6 @@ private struct FeaturedTripCard: View {
             .clipShape(shape)
             .contentShape(shape)
             .shadow(color: .cardShadow.opacity(0.22), radius: 15, y: 14)
-            .accessibilityElement(children: .combine)
     }
 }
 
@@ -98,7 +97,6 @@ private struct TripRow: View {
         .padding(.horizontal, 14)
         .padding(.vertical, Spacing.s12)
         .contentShape(.rect)
-        .accessibilityElement(children: .combine)
     }
 
     @ViewBuilder
@@ -211,7 +209,6 @@ struct HomeView: View {
                                 .typography(Typography(size: 17, weight: .bold))
                         }
                         .buttonStyle(.glassProminent)
-                        .tint(theme.accent)
                         .accessibilityLabel("Konto")
                     }
                 }

@@ -1,7 +1,7 @@
 import Foundation
 
-nonisolated struct TripProgress: Decodable, Equatable, Sendable {
-    struct Packing: Decodable, Equatable, Sendable {
+nonisolated struct TripProgress: Decodable, Sendable {
+    struct Packing: Decodable, Sendable {
         let mine: Count
         let shared: Count
     }
@@ -11,12 +11,12 @@ nonisolated struct TripProgress: Decodable, Equatable, Sendable {
         let totalCount: Int
     }
 
-    struct Tasks: Decodable, Equatable, Sendable {
+    struct Tasks: Decodable, Sendable {
         let doneCount: Int
         let totalCount: Int
     }
 
-    struct Polls: Decodable, Equatable, Sendable {
+    struct Polls: Decodable, Sendable {
         let openCount: Int
         let awaitingMyVoteCount: Int
     }

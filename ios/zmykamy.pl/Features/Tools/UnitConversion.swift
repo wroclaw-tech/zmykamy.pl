@@ -22,7 +22,7 @@ nonisolated enum UnitCategory: String, CaseIterable, Identifiable {
     }
 }
 
-nonisolated enum ConversionUnit: String, CaseIterable, Identifiable {
+nonisolated enum ConversionUnit: String, Identifiable {
     case kilometers = "Kilometry", miles = "Mile", meters = "Metry", feet = "Stopy", centimeters = "Centymetry", inches = "Cale"
     case kilograms = "Kilogramy", pounds = "Funty", grams = "Gramy", ounces = "Uncje"
     case celsius = "Celsjusza", fahrenheit = "Fahrenheita", kelvin = "Kelwiny"

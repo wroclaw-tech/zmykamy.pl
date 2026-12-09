@@ -6,7 +6,7 @@ nonisolated enum PollStatus: String, Codable, Sendable {
     case resolved
 }
 
-nonisolated struct PollOption: Codable, Equatable, Identifiable, Sendable {
+nonisolated struct PollOption: Codable, Identifiable, Sendable {
     let id: String
     let name: String
     let description: String?
@@ -14,7 +14,7 @@ nonisolated struct PollOption: Codable, Equatable, Identifiable, Sendable {
     let voterIds: [String]
 }
 
-nonisolated struct Poll: Codable, Equatable, Identifiable, Sendable {
+nonisolated struct Poll: Codable, Identifiable, Sendable {
     let id: String
     let question: String
     let status: PollStatus

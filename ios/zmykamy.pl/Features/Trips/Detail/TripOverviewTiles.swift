@@ -177,7 +177,7 @@ struct TripPlaceTile: View {
             .frame(maxHeight: .infinity)
         }
         .frame(maxWidth: .infinity, minHeight: 183)
-        .background(.surfaceCard, in: .rect(cornerRadius: 28))
+        .background(.surfaceCard)
         .clipShape(.rect(cornerRadius: 28))
     }
 }

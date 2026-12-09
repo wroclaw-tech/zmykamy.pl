@@ -147,7 +147,7 @@ struct AuthView: View {
         VStack(spacing: 0) {
             Picker("Tryb", selection: $mode.animation(.snappy)) {
                 ForEach(AuthMode.allCases) { mode in
-                    Text(mode.title).tag(mode)
+                    Text(mode.title)
                 }
             }
             .pickerStyle(.segmented)
@@ -234,7 +234,6 @@ struct AuthView: View {
         }
         .buttonStyle(.glassProminent)
         .controlSize(.extraLarge)
-        .tint(theme.accent)
         .disabled(!canSubmit || isSubmitting)
         .shadow(color: theme.accent.opacity(canSubmit ? 0.35 : 0), radius: 10, y: 8)
     }

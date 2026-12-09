@@ -1,5 +1,4 @@
 import Foundation
-import Observation
 
 nonisolated struct ExchangeRate: Codable, Equatable, Sendable {
     let from: String
@@ -17,12 +16,11 @@ nonisolated struct ExchangeRate: Codable, Equatable, Sendable {
     }
 }
 
-nonisolated struct RateQuote: Equatable, Sendable {
+nonisolated struct RateQuote: Sendable {
     let value: ExchangeRate
     let isOffline: Bool
 }
 
-@Observable
 final class ExchangeRatesStore {
     private let api: AuthorizedAPI
 

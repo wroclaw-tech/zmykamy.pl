@@ -151,8 +151,7 @@ private struct PackingRow: View {
                 AssigneeChip(item: item, trip: trip, viewerID: viewerID, onAssign: onAssign)
             }
         }
-        .padding(.leading, Spacing.s14)
-        .padding(.trailing, Spacing.s14)
+        .padding(.horizontal, Spacing.s14)
         .padding(.vertical, Spacing.s8)
         .frame(minHeight: item.scope == .shared ? 62 : 50)
         .contentShape(.rect)

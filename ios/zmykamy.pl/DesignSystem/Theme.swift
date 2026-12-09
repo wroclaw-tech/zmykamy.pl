@@ -1,7 +1,6 @@
 import SwiftUI
 
-struct Theme: Identifiable, Hashable {
-    let id: String
+struct Theme {
     let name: String
     let accent: Color
     let accentStrong: Color
@@ -10,7 +9,6 @@ struct Theme: Identifiable, Hashable {
     let background: Color
 
     static let ocean = Theme(
-        id: "ocean",
         name: "Ocean",
         accent: Color(light: 0x1F5FD1, dark: 0x4A86F0),
         accentStrong: Color(light: 0x1A4DA8, dark: 0x7EA9F7),
@@ -19,7 +17,6 @@ struct Theme: Identifiable, Hashable {
         background: Color(light: 0xF5F2EB, dark: 0x0E1118)
     )
     static let slonce = Theme(
-        id: "slonce",
         name: "Słońce",
         accent: Color(light: 0xE6B400, dark: 0xF0C419),
         accentStrong: Color(light: 0xB35A00, dark: 0xF5A64A),
@@ -28,7 +25,6 @@ struct Theme: Identifiable, Hashable {
         background: Color(light: 0xFAF9EE, dark: 0x14130C)
     )
     static let terakota = Theme(
-        id: "terakota",
         name: "Terakota",
         accent: Color(light: 0xE5512A, dark: 0xF2704D),
         accentStrong: Color(light: 0xC9431A, dark: 0xF59273),
@@ -37,7 +33,6 @@ struct Theme: Identifiable, Hashable {
         background: Color(light: 0xF2F2F7, dark: 0x140F0E)
     )
     static let las = Theme(
-        id: "las",
         name: "Las",
         accent: Color(light: 0x47802E, dark: 0x6BA550),
         accentStrong: Color(light: 0x335E20, dark: 0x98C482),
@@ -46,7 +41,6 @@ struct Theme: Identifiable, Hashable {
         background: Color(light: 0xF3F4EE, dark: 0x0F130D)
     )
     static let malina = Theme(
-        id: "malina",
         name: "Malina",
         accent: Color(light: 0xD6336C, dark: 0xE5598C),
         accentStrong: Color(light: 0xB02457, dark: 0xEE86AE),
@@ -55,7 +49,6 @@ struct Theme: Identifiable, Hashable {
         background: Color(light: 0xFAF5F2, dark: 0x140E11)
     )
     static let sliwka = Theme(
-        id: "sliwka",
         name: "Śliwka",
         accent: Color(light: 0x6A3FD1, dark: 0x8E6AE8),
         accentStrong: Color(light: 0x5531B0, dark: 0xB39CF2),

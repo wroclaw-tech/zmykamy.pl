@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated struct TripTask: Codable, Equatable, Identifiable, Sendable {
+nonisolated struct TripTask: Codable, Identifiable, Sendable {
     let id: String
     let title: String
     let assigneeId: String?

@@ -135,8 +135,8 @@ struct SessionTests {
     @Test func recognizesThisDeviceAmongActiveSessions() throws {
         let auth = backend.signedIn(token: "abc.signature")
         let date = Date(timeIntervalSince1970: 0)
-        let this = DeviceSession(id: "s1", token: "abc", createdAt: date, updatedAt: date, userAgent: nil, deviceName: nil, city: nil, countryCode: nil)
-        let other = DeviceSession(id: "s2", token: "xyz", createdAt: date, updatedAt: date, userAgent: nil, deviceName: nil, city: nil, countryCode: nil)
+        let this = DeviceSession(id: "s1", token: "abc", updatedAt: date, userAgent: nil, deviceName: nil, city: nil)
+        let other = DeviceSession(id: "s2", token: "xyz", updatedAt: date, userAgent: nil, deviceName: nil, city: nil)
 
         #expect(auth.isCurrent(this))
         #expect(!auth.isCurrent(other))
