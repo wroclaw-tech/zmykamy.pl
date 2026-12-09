@@ -77,6 +77,8 @@ struct AuthView: View {
     @State private var password = ""
     @State private var isSubmitting = false
     @State private var alert: AuthAlert?
+    @State private var isResettingPassword = false
+    @State private var changedPasswordEmail: String?
     @FocusState private var focusedField: AuthField?
     @Environment(AuthStore.self) private var auth
     @Environment(\.theme) private var theme
@@ -90,14 +92,14 @@ struct AuthView: View {
     private var trimmedEmail: String { email.trimmingCharacters(in: .whitespacesAndNewlines) }
 
     private var canSubmit: Bool {
-        let emailIsValid = trimmedEmail.wholeMatch(of: /[^@\s]+@[^@\s]+\.[^@\s]+/) != nil
+        let emailIsValid = AuthValidation.isValidEmail(trimmedEmail)
         switch mode {
         case .signIn:
             return emailIsValid && !password.isEmpty
         case .signUp:
             return emailIsValid
                 && (1...60).contains(trimmedName.count)
-                && password.count >= AuthClient.minPasswordLength
+                && AuthValidation.isValidNewPassword(password)
         }
     }
 
@@ -118,6 +120,9 @@ struct AuthView: View {
             .scrollDismissesKeyboard(.interactively)
         }
         .background { GradientAuth() }
+        .sheet(isPresented: $isResettingPassword, onDismiss: showPasswordChanged) {
+            PasswordResetView(email: trimmedEmail) { changedPasswordEmail = $0 }
+        }
         .alert(
             alert?.title ?? "",
             isPresented: Binding(get: { alert != nil }, set: { if !$0 { alert = nil } }),
@@ -249,7 +254,8 @@ struct AuthView: View {
                 Text("Nie pamiętasz hasła?")
                     .foregroundStyle(.neutralGray)
                 Button("Zresetuj je.") {
-                    alert = AuthAlert(title: "Reset hasła", message: "Reset hasła będzie dostępny wkrótce.")
+                    focusedField = nil
+                    isResettingPassword = true
                 }
                 .foregroundStyle(theme.accentStrong)
             }
@@ -267,6 +273,14 @@ struct AuthView: View {
         Rectangle()
             .fill(.neutralInk2.opacity(0.25))
             .frame(height: 0.5)
+    }
+
+    private func showPasswordChanged() {
+        guard let changedPasswordEmail else { return }
+        self.changedPasswordEmail = nil
+        email = changedPasswordEmail
+        password = ""
+        alert = AuthAlert(title: "Hasło zmienione", message: AuthError.passwordResetButSignInFailed.localizedDescription)
     }
 
     private func showComingSoon(_ provider: String) {

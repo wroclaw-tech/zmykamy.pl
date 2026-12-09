@@ -64,6 +64,21 @@ final class OnboardingUITests: XCTestCase {
         XCTAssertTrue(button("Zaloguj się").waitForExistence(timeout: 5), "Onboarding isn't shown again")
     }
 
+    @MainActor
+    func testForgottenPasswordAsksForAValidEmail() {
+        button("Mam już konto").tap()
+        app.textFields["E-mail"].tap()
+        app.textFields["E-mail"].typeText("kuba@zmykamy")
+
+        button("Zresetuj je.").tap()
+
+        let send = button("Wyślij kod")
+        XCTAssertFalse(send.isEnabled, "The address from the login screen is incomplete")
+        app.textFields["E-mail"].tap()
+        app.textFields["E-mail"].typeText(".pl")
+        XCTAssertTrue(send.isEnabled)
+    }
+
     /// Some iOS versions offer a strong password when the sign-up password field gets focus. The sheet
     /// swallows typing, so close it. Returns whether it was shown.
     @MainActor

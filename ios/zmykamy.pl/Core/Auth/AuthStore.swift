@@ -79,6 +79,20 @@ final class AuthStore {
         }
     }
 
+    func requestPasswordReset(email: String) async throws(AuthError) {
+        try await client.requestPasswordReset(RequestPasswordResetRequest(email: email))
+    }
+
+    /// Sets a new password with the e-mailed code, then signs in with it. The server signs out every other device.
+    func resetPassword(email: String, code: String, newPassword: String) async throws(AuthError) {
+        try await client.resetPassword(ResetPasswordRequest(email: email, otp: code, password: newPassword))
+        do {
+            try await signIn(email: email, password: newPassword)
+        } catch {
+            throw .passwordResetButSignInFailed
+        }
+    }
+
     func sessions() async throws(AuthError) -> [DeviceSession] {
         try await client.listSessions(token: try currentToken())
     }

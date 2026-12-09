@@ -68,6 +68,16 @@ nonisolated struct ChangePasswordRequest: Encodable, Sendable {
     let revokeOtherSessions: Bool
 }
 
+nonisolated struct RequestPasswordResetRequest: Encodable, Sendable {
+    let email: String
+}
+
+nonisolated struct ResetPasswordRequest: Encodable, Sendable {
+    let email: String
+    let otp: String
+    let password: String
+}
+
 nonisolated struct RevokeSessionRequest: Encodable, Sendable {
     let token: String
 }

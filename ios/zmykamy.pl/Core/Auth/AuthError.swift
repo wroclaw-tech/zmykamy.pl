@@ -7,6 +7,12 @@ nonisolated enum AuthError: LocalizedError, Equatable, Sendable {
     case passwordTooLong
     case invalidEmail
     case validation(String)
+    case invalidResetCode
+    case resetCodeExpired
+    case tooManyResetAttempts
+    /// The password was reset, but signing in with it afterwards failed.
+    case passwordResetButSignInFailed
+    case rateLimited
     case unauthorized
     case network
     case server(status: Int, code: String?)
@@ -19,7 +25,15 @@ nonisolated enum AuthError: LocalizedError, Equatable, Sendable {
         case "PASSWORD_TOO_LONG": self = .passwordTooLong
         case "INVALID_EMAIL": self = .invalidEmail
         case "VALIDATION_ERROR": self = .validation(response?.message ?? "")
-        default: self = status == 401 ? .unauthorized : .server(status: status, code: response?.code)
+        case "INVALID_OTP": self = .invalidResetCode
+        case "OTP_EXPIRED": self = .resetCodeExpired
+        case "TOO_MANY_ATTEMPTS": self = .tooManyResetAttempts
+        default:
+            switch status {
+            case 401: self = .unauthorized
+            case 429: self = .rateLimited
+            default: self = .server(status: status, code: response?.code)
+            }
         }
     }
 
@@ -38,6 +52,11 @@ nonisolated enum AuthError: LocalizedError, Equatable, Sendable {
             case "Unsupported currency": "Nieobsługiwana waluta."
             default: "Sprawdź wpisane dane i spróbuj ponownie."
             }
+        case .invalidResetCode: "Nieprawidłowy kod. Sprawdź, czy wpisujesz kod z najnowszego e-maila."
+        case .resetCodeExpired: "Kod wygasł. Poproś o nowy."
+        case .tooManyResetAttempts: "Za dużo prób z tym kodem. Poproś o nowy."
+        case .passwordResetButSignInFailed: "Hasło zostało zmienione, ale nie udało się zalogować. Zaloguj się nowym hasłem."
+        case .rateLimited: "Za dużo prób. Spróbuj ponownie za kilka minut."
         case .unauthorized: "Sesja wygasła. Zaloguj się ponownie."
         case .network: "Brak połączenia z serwerem. Spróbuj ponownie."
         case .server: "Coś poszło nie tak. Spróbuj ponownie za chwilę."
