@@ -106,7 +106,7 @@ export const getExchangeRate = async (
   return { rate: roundRate(source.mid / target.mid), effectiveDate, table };
 };
 
-const getMinorUnitDigits = (currency: string) =>
+export const getMinorUnitDigits = (currency: string) =>
   new Intl.NumberFormat("en", { style: "currency", currency }).resolvedOptions()
     .maximumFractionDigits ?? 2;
 

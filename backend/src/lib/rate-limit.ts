@@ -20,6 +20,7 @@ export const RATE_LIMITS = {
   upload: { limit: 300, windowMs: HOUR },
   emailInviteTrip: { limit: 30, windowMs: 24 * HOUR },
   emailInviteUser: { limit: 50, windowMs: 24 * HOUR },
+  scan: { limit: 60, windowMs: HOUR },
 } satisfies Record<string, RateLimit>;
 
 const CLEANUP_PROBABILITY = 0.01;
