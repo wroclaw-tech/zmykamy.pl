@@ -30,9 +30,25 @@ struct Typography {
     static let micro = Typography(size: 9, weight: .bold)
 }
 
-extension View {
-    func typography(_ typography: Typography) -> some View {
-        font(.system(size: typography.size, weight: typography.weight))
+private struct TypographyModifier: ViewModifier {
+    let typography: Typography
+    @ScaledMetric private var size: CGFloat
+
+    init(_ typography: Typography) {
+        self.typography = typography
+        _size = ScaledMetric(wrappedValue: typography.size)
+    }
+
+    func body(content: Content) -> some View {
+        content
+            .font(.system(size: size, weight: typography.weight))
             .tracking(typography.tracking)
+    }
+}
+
+extension View {
+    /// Applies the font at its design size, scaled with the user's Dynamic Type setting.
+    func typography(_ typography: Typography) -> some View {
+        modifier(TypographyModifier(typography))
     }
 }

@@ -49,7 +49,7 @@ private struct ShowcaseBadge: View {
         }
         .padding(.leading, Spacing.s6)
         .padding(.trailing, Spacing.s12)
-        .frame(height: 36)
+        .frame(minHeight: 36)
         .glassEffect()
     }
 }
@@ -131,6 +131,18 @@ struct WelcomeView: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
+        GeometryReader { proxy in
+            ScrollView {
+                content
+                    .frame(minHeight: proxy.size.height)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .padding(.horizontal, Spacing.gutter)
+        .background { GradientOnboarding() }
+    }
+
+    private var content: some View {
         VStack(spacing: 0) {
             PhotoCollage()
                 .padding(.top, 38)
@@ -139,6 +151,7 @@ struct WelcomeView: View {
                 Text("zmykamy\(Text(".pl").foregroundStyle(theme.accent))")
                     .foregroundStyle(.neutralInk)
                     .typography(Typography(size: 15, weight: .bold, tracking: -0.2))
+                    .accessibilityLabel("zmykamy kropka pl")
                 Text("Planuj wyjazdy ze znajomymi w jednym miejscu.")
                     .typography(Typography(size: 30, weight: .heavy, tracking: -1))
                     .foregroundStyle(.neutralInk)
@@ -176,8 +189,6 @@ struct WelcomeView: View {
                 }
             }
         }
-        .padding(.horizontal, Spacing.gutter)
-        .background { GradientOnboarding() }
     }
 }
 

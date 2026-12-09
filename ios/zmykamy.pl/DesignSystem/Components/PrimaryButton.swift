@@ -18,7 +18,7 @@ struct PrimaryButton: View {
             }
             .foregroundStyle(.neutralWhite)
             .frame(maxWidth: .infinity)
-            .frame(height: 54)
+            .frame(minHeight: 54)
             .background(theme.accent.opacity(isEnabled ? 1 : 0.4), in: .capsule)
         }
         .buttonStyle(.plain)
