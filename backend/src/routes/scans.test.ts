@@ -100,6 +100,7 @@ describe("POST /trips/:id/scans/receipt", () => {
     expect(new Headers(init.headers).get("Authorization")).toBe("Bearer test-key");
     expect(body.model).toBe("google/test-flash");
     expect(body.provider).toEqual({ data_collection: "deny", require_parameters: true });
+    expect(body.reasoning).toEqual({ effort: "low" });
     expect(body.response_format.json_schema.strict).toBe(true);
     expect(body.messages[1].content[0].image_url.url).toBe(
       `data:image/png;base64,${Buffer.from(image).toString("base64")}`,
