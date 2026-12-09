@@ -203,6 +203,7 @@ struct InviteScannerView: View {
 
     private func accept(_ slug: String) {
         scannedSlug = slug
+        SoundPlayer.shared.play(.inviteScanned)
         onScan(slug)
         dismiss()
     }

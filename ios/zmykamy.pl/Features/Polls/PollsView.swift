@@ -335,7 +335,10 @@ struct PollsView: View {
         if poll.myOptionId == option.id {
             run { try await polls.withdrawVote(in: poll, of: trip) }
         } else {
-            run { try await polls.vote(for: option, in: poll, of: trip) }
+            run {
+                try await polls.vote(for: option, in: poll, of: trip)
+                SoundPlayer.shared.play(.voteCast)
+            }
         }
     }
 

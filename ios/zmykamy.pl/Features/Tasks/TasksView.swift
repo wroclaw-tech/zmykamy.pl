@@ -257,6 +257,9 @@ struct TasksView: View {
         Task {
             do throws(APIError) {
                 try await tasks.update(task, with: TripTaskUpdate(isDone: !task.isDone), in: trip)
+                if !task.isDone {
+                    SoundPlayer.shared.play(.taskCompleted)
+                }
             } catch {
                 errorMessage = error.localizedDescription
                 isShowingError = true

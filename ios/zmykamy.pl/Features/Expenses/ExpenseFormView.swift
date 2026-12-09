@@ -587,6 +587,7 @@ struct ExpenseFormView: View {
                 try await store.update(expense, with: request, in: trip)
             } else {
                 try await store.add(request, to: trip)
+                SoundPlayer.shared.play(.expenseAdded)
             }
         }
     }
