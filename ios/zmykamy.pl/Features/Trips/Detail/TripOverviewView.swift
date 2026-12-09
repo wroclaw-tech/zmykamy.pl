@@ -225,16 +225,16 @@ struct TripOverviewView: View {
     private var weatherAndPlace: some View {
         let today = LocalDate(.now, calendar: user.calendar)
         let summary = plans.weather(for: trip)?.summary(today: today, tripStart: trip.startDate)
-        let point = trip.phase(on: today) == .past ? nil : plans.plan(for: trip)?.nextLocatedPoint(at: .now, calendar: user.calendar)
-        if summary != nil || point != nil {
+        let place = trip.phase(on: today) == .past ? nil : trip.mapPlace(plan: plans.plan(for: trip), at: .now, calendar: user.calendar)
+        if summary != nil || place != nil {
             HStack(alignment: .top, spacing: Spacing.s12) {
                 if let summary {
                     TripWeatherTile(summary: summary, calendar: user.calendar)
                 } else {
                     Color.clear.frame(maxWidth: .infinity)
                 }
-                if let point, let coordinate = point.coordinate {
-                    TripPlaceTile(point: point, coordinate: coordinate)
+                if let place {
+                    TripPlaceTile(place: place)
                 } else {
                     Color.clear.frame(maxWidth: .infinity)
                 }

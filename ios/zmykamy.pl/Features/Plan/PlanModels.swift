@@ -82,7 +82,7 @@ nonisolated struct PlanPoint: Codable, Identifiable, Sendable {
     }
 }
 
-nonisolated struct PlanCoordinate: Equatable, Sendable {
+nonisolated struct PlanCoordinate: Hashable, Sendable {
     let latitude: Double
     let longitude: Double
 }

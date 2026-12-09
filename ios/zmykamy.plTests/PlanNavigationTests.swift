@@ -272,4 +272,41 @@ struct TripPlaceTileTests {
 
         #expect(plan.nextLocatedPoint(at: Self.at(9), calendar: Self.calendar) == nil)
     }
+
+    private static func trip(latitude: Double?, longitude: Double?) -> Trip {
+        let lisbon = TripDestination(name: "Lizbona", country: "Portugalia", latitude: latitude, longitude: longitude)
+        return Trip(
+            id: "t1", name: "Majówka", destination: lisbon, startDate: day, endDate: day,
+            currency: "EUR", coverUrl: nil, myRole: .organizer, members: []
+        )
+    }
+
+    @Test func showsTheNextPlaceFromThePlanOnTheMap() {
+        let trip = Self.trip(latitude: 38.72, longitude: -9.14)
+
+        let place = trip.mapPlace(plan: Self.plan, at: Self.at(9), calendar: Self.calendar)
+
+        #expect(place?.coordinate == Self.place)
+        #expect(place?.distance == 1500)
+    }
+
+    static let plansWithoutPlaces: [TripPlan?] = [
+        nil,
+        TripPlan(points: [.fixture("lunch", on: day, at: PlanTime(hour: 13, minute: 0))], info: []),
+    ]
+
+    @Test(arguments: TripPlaceTileTests.plansWithoutPlaces)
+    func showsTheTripDestinationUntilAPlaceIsPlanned(plan: TripPlan?) {
+        let trip = Self.trip(latitude: 38.72, longitude: -9.14)
+
+        let place = trip.mapPlace(plan: plan, at: Self.at(9), calendar: Self.calendar)
+
+        #expect(place == TripPlace(name: "Lizbona", coordinate: PlanCoordinate(latitude: 38.72, longitude: -9.14), distance: 25_000))
+    }
+
+    @Test func showsNoMapWithoutAnyLocation() {
+        let trip = Self.trip(latitude: nil, longitude: nil)
+
+        #expect(trip.mapPlace(plan: nil, at: Self.at(9), calendar: Self.calendar) == nil)
+    }
 }
