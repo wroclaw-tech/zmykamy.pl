@@ -17,7 +17,7 @@ nonisolated struct EmailInviteRequest: Encodable, Sendable {
     let emails: [String]
 }
 
-nonisolated struct EmailInviteResult: Decodable, Equatable, Sendable {
+nonisolated struct EmailInviteResult: Decodable, Sendable {
     let invites: [EmailInvite]
     let alreadyMembers: [String]
     let alreadyInvited: [String]
@@ -42,8 +42,8 @@ nonisolated struct EmailInviteResult: Decodable, Equatable, Sendable {
     }
 }
 
-nonisolated struct PendingEmailInvite: Decodable, Equatable, Identifiable, Sendable {
-    struct TripSummary: Decodable, Equatable, Sendable {
+nonisolated struct PendingEmailInvite: Decodable, Identifiable, Sendable {
+    struct TripSummary: Decodable, Sendable {
         let id: String
         let name: String
         let destination: InvitePreview.Destination?
@@ -61,7 +61,7 @@ nonisolated struct PendingEmailInvite: Decodable, Equatable, Identifiable, Senda
 nonisolated enum EmailAddresses {
     static let maxPerRequest = 10
 
-    struct Parsed: Equatable {
+    struct Parsed {
         let valid: [String]
         let invalid: [String]
     }

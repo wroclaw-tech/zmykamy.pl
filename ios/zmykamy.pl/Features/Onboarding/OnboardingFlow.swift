@@ -1,6 +1,6 @@
 import SwiftUI
 
-private enum OnboardingStep: Hashable {
+private enum OnboardingStep {
     case welcome
     case climate
     case permissions

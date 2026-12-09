@@ -1,7 +1,7 @@
 import Foundation
 
 /// A wall-clock time without a time zone, sent by the API as `HH:mm`.
-nonisolated struct PlanTime: Codable, Hashable, Comparable, Sendable {
+nonisolated struct PlanTime: Codable, Comparable, Sendable {
     let hour: Int
     let minute: Int
 
@@ -59,7 +59,7 @@ nonisolated struct PlanAuthor: Codable, Equatable, Sendable {
     let name: String
 }
 
-nonisolated struct PlanPoint: Codable, Equatable, Identifiable, Sendable {
+nonisolated struct PlanPoint: Codable, Identifiable, Sendable {
     let id: String
     let date: LocalDate
     let time: PlanTime
@@ -82,12 +82,12 @@ nonisolated struct PlanPoint: Codable, Equatable, Identifiable, Sendable {
     }
 }
 
-nonisolated struct PlanCoordinate: Equatable, Hashable, Sendable {
+nonisolated struct PlanCoordinate: Equatable, Sendable {
     let latitude: Double
     let longitude: Double
 }
 
-nonisolated struct TripInfoCard: Codable, Equatable, Identifiable, Sendable {
+nonisolated struct TripInfoCard: Codable, Identifiable, Sendable {
     let id: String
     let title: String
     let text: String
@@ -95,7 +95,7 @@ nonisolated struct TripInfoCard: Codable, Equatable, Identifiable, Sendable {
     let author: PlanAuthor?
 }
 
-nonisolated struct TripPlan: Codable, Equatable, Sendable {
+nonisolated struct TripPlan: Codable, Sendable {
     var points: [PlanPoint]
     var info: [TripInfoCard]
 

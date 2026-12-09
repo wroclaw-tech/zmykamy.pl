@@ -9,7 +9,7 @@ struct InviteScannerView: View {
     @Environment(\.scenePhase) private var scenePhase
     @Environment(\.theme) private var theme
 
-    private struct Rejection: Equatable {
+    private struct Rejection {
         let id = UUID()
         /// The scanned text, so the camera doesn't keep rejecting the same code; nil for picked photos.
         let payload: String?

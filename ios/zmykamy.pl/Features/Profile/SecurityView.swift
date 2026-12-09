@@ -217,16 +217,16 @@ struct SecurityView: View {
             termsAcceptedAt: .now
         ), sessions: [
             DeviceSession(
-                id: "1", token: "a", createdAt: .now, updatedAt: .now,
-                userAgent: nil, deviceName: "iPhone 16 Pro", city: "Warszawa", countryCode: "PL"
+                id: "1", token: "a", updatedAt: .now,
+                userAgent: nil, deviceName: "iPhone 16 Pro", city: "Warszawa"
             ),
             DeviceSession(
-                id: "2", token: "b", createdAt: .now, updatedAt: .now.addingTimeInterval(-2 * 24 * 3600),
-                userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", deviceName: nil, city: "Kraków", countryCode: "PL"
+                id: "2", token: "b", updatedAt: .now.addingTimeInterval(-2 * 24 * 3600),
+                userAgent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Safari/605.1.15", deviceName: nil, city: "Kraków"
             ),
             DeviceSession(
-                id: "3", token: "c", createdAt: .now, updatedAt: .now.addingTimeInterval(-30 * 24 * 3600),
-                userAgent: nil, deviceName: nil, city: nil, countryCode: nil
+                id: "3", token: "c", updatedAt: .now.addingTimeInterval(-30 * 24 * 3600),
+                userAgent: nil, deviceName: nil, city: nil
             ),
         ])
     }

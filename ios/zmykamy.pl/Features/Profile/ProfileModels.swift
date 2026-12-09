@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated struct TravelStats: Equatable, Sendable {
+nonisolated struct TravelStats: Sendable {
     let tripCount: Int
     let countryCount: Int
     let dayCount: Int
@@ -29,7 +29,7 @@ nonisolated struct TravelStats: Equatable, Sendable {
     }
 }
 
-nonisolated struct OutstandingDebt: Equatable, Identifiable, Sendable {
+nonisolated struct OutstandingDebt: Identifiable, Sendable {
     let trip: Trip
     let amount: Int
     let creditors: [ExpensePerson]

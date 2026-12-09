@@ -1,6 +1,6 @@
 import SwiftUI
 
-enum InviteState: Equatable {
+enum InviteState {
     case loading
     case loaded(TripInvite)
     case failed

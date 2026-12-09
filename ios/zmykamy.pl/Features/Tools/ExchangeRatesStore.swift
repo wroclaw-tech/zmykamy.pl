@@ -17,7 +17,7 @@ nonisolated struct ExchangeRate: Codable, Equatable, Sendable {
     }
 }
 
-nonisolated struct RateQuote: Equatable, Sendable {
+nonisolated struct RateQuote: Sendable {
     let value: ExchangeRate
     let isOffline: Bool
 }
