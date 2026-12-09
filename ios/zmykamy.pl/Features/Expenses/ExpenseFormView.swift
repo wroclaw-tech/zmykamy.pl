@@ -18,7 +18,7 @@ struct ExpenseFormView: View {
     @State private var isChoosingCurrency = false
     @State private var isPickingDate = false
     @State private var isPickingCategory = false
-    @State private var isShowingScanInfo = false
+    @State private var isScanningReceipt = false
     @State private var amountText: String
     @State private var title: String
     @State private var paidBy: String
@@ -190,8 +190,9 @@ struct ExpenseFormView: View {
             .presentationDetents([.medium])
             .tint(theme.accent)
         }
-        .alert("Skanowanie paragonów już wkrótce", isPresented: $isShowingScanInfo) {
-            Button("OK", role: .cancel) {}
+        .fullScreenCover(isPresented: $isScanningReceipt) {
+            ReceiptScannerView(trip: trip, onScan: apply)
+                .environment(store)
         }
         .task(id: rateKey) { await loadRate() }
         .refreshRatesOnReconnect { await loadRate() }
@@ -248,8 +249,7 @@ struct ExpenseFormView: View {
                 .typography(.bodyLarge)
                 .foregroundStyle(.neutralInk)
                 .textInputAutocapitalization(.sentences)
-            // Receipt scanning comes with ZMY-51
-            Button { isShowingScanInfo = true } label: {
+            Button { isScanningReceipt = true } label: {
                 HStack(spacing: 5) {
                     Image(.photoCamera)
                         .resizable()
@@ -568,6 +568,16 @@ struct ExpenseFormView: View {
         }
         .buttonStyle(.plain)
         .accessibilityAddTraits(isIncluded ? .isSelected : [])
+    }
+
+    private func apply(_ scan: ReceiptScan) {
+        let current = ReceiptScan.Fields(title: title, amountText: amountText, currency: currency, date: LocalDate(date, calendar: calendar), icon: icon)
+        let filled = scan.filling(current, tripCurrency: trip.currency)
+        title = filled.title
+        currency = filled.currency
+        amountText = filled.amountText
+        date = filled.date.date(in: calendar)
+        icon = filled.icon
     }
 
     private func save() {

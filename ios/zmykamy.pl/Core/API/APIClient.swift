@@ -35,6 +35,30 @@ nonisolated final class APIClient: Sendable {
         _ = try await perform(method, path, query: query, body: body, token: token)
     }
 
+    /// Sends raw bytes, such as a photo, to an API endpoint and decodes its JSON response.
+    func send<Response: Decodable>(
+        _ method: String,
+        _ path: String,
+        data: Data,
+        contentType: String,
+        token: String? = nil
+    ) async throws(APIError) -> Response {
+        var request = URLRequest(url: baseURL.appending(path: path))
+        request.httpMethod = method
+        request.setValue("application/json", forHTTPHeaderField: "Accept")
+        request.setValue(contentType, forHTTPHeaderField: "Content-Type")
+        if let token {
+            request.setValue("Bearer \(token)", forHTTPHeaderField: "Authorization")
+        }
+        request.httpBody = data
+        let response = try await validate(request)
+        do {
+            return try Self.decoder.decode(Response.self, from: response)
+        } catch {
+            throw .server(status: 200, code: "DECODING_FAILED")
+        }
+    }
+
     /// Uploads straight to storage through a presigned URL, so no bearer token is sent.
     func upload(_ data: Data, to url: URL, contentType: String) async throws(APIError) {
         var request = URLRequest(url: url)

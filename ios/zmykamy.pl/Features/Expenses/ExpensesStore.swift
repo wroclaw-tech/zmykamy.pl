@@ -46,6 +46,12 @@ final class ExpensesStore {
         await refreshBalances(of: trip)
     }
 
+    func scanReceipt(_ jpeg: Data, in trip: Trip) async throws(APIError) -> ReceiptScan {
+        try await api.call { (client, token) throws(APIError) in
+            try await client.send("POST", "trips/\(trip.id)/scans/receipt", data: jpeg, contentType: "image/jpeg", token: token)
+        }
+    }
+
     func update(_ expense: Expense, with request: ExpenseRequest, in trip: Trip) async throws(APIError) {
         let changes = ExpenseUpdate(from: expense, to: request, tripCurrency: trip.currency)
         guard !changes.isEmpty else { return }

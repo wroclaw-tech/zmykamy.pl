@@ -42,6 +42,10 @@ nonisolated enum APIError: LocalizedError, Equatable, Sendable {
         case .server(_, "email_invite_joined"): "Ta osoba już dołączyła do wyjazdu."
         case .server(_, "email_not_sent"): "Nie udało się wysłać e-maila. Spróbuj ponownie za chwilę."
         case .server(_, "rate_unavailable"): "Nie udało się pobrać kursu NBP. Spróbuj ponownie lub wpisz własny kurs."
+        case .server(_, "not_a_receipt"): "Nie widać paragonu na zdjęciu. Zrób je jeszcze raz, z całym paragonem w kadrze."
+        case .server(_, "scan_failed"): "Nie udało się odczytać paragonu. Spróbuj ponownie."
+        case .server(_, "scan_unavailable"): "Skanowanie jest chwilowo niedostępne. Wpisz wydatek ręcznie."
+        case .server(_, "file_too_large"): "Zdjęcie jest za duże."
         case .server: "Coś poszło nie tak. Spróbuj ponownie za chwilę."
         }
     }
