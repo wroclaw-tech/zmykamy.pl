@@ -133,6 +133,7 @@ struct AuthView: View {
         VStack(alignment: .leading, spacing: Spacing.s14) {
             Text("zmykamy\(Text(".pl").foregroundStyle(theme.accent))")
                 .typography(.displayLogo)
+                .accessibilityLabel("zmykamy kropka pl")
                 .foregroundStyle(.neutralInk)
             Text("Plan podróży, wspólne wydatki, uczestnicy i zdjęcia w jednym miejscu.")
                 .typography(Typography(size: 22, weight: .semibold, tracking: -0.4))
@@ -253,6 +254,7 @@ struct AuthView: View {
                     alert = AuthAlert(title: "Reset hasła", message: "Reset hasła będzie dostępny wkrótce.")
                 }
                 .foregroundStyle(theme.accentStrong)
+                .minimumTapTarget()
             }
             .typography(.footnote)
         }

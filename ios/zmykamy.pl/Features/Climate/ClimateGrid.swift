@@ -8,27 +8,26 @@ private struct ClimateTile: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: 24)
-        Color.clear
-            .frame(height: 144)
-            .overlay {
+        VStack(alignment: .leading, spacing: 1) {
+            Text(climate.title)
+                .typography(Typography(size: 17, weight: .bold, tracking: -0.2))
+            Text(climate.subtitle)
+                .typography(.footnote)
+        }
+            .foregroundStyle(.neutralWhite)
+            .padding(Spacing.s12)
+            .frame(maxWidth: .infinity, minHeight: 144, alignment: .bottomLeading)
+            .background {
+                LinearGradient(
+                    stops: [.init(color: .clear, location: 0.375), .init(color: .black.opacity(0.5), location: 1)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+            }
+            .background {
                 Image(climate.image)
                     .resizable()
                     .scaledToFill()
-            }
-            .overlay(alignment: .bottom) {
-                LinearGradient(colors: [.clear, .black.opacity(0.5)], startPoint: .top, endPoint: .bottom)
-                    .frame(height: 90)
-            }
-            .overlay(alignment: .bottomLeading) {
-                VStack(alignment: .leading, spacing: 1) {
-                    Text(climate.title)
-                        .typography(Typography(size: 17, weight: .bold, tracking: -0.2))
-                    Text(climate.subtitle)
-                        .typography(.footnote)
-                }
-                .foregroundStyle(.neutralWhite)
-                .lineLimit(1)
-                .padding(Spacing.s12)
             }
             .overlay(alignment: .topTrailing) {
                 selectionIndicator
@@ -74,8 +73,11 @@ private struct ClimateTile: View {
 
 struct ClimateGrid: View {
     @Binding var selection: VacationClimate?
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
-    private let columns = [GridItem(.flexible(), spacing: 10), GridItem(.flexible(), spacing: 10)]
+    private var columns: [GridItem] {
+        Array(repeating: GridItem(.flexible(), spacing: 10), count: dynamicTypeSize.isAccessibilitySize ? 1 : 2)
+    }
 
     var body: some View {
         LazyVGrid(columns: columns, spacing: 10) {

@@ -25,6 +25,7 @@ struct OnboardingStepHeader: View {
                 Button("Pomiń", action: onSkip)
                     .typography(.bodyEmphasis)
                     .foregroundStyle(.neutralGray)
+                    .minimumTapTarget()
             }
             .padding(.horizontal, Spacing.s4)
 

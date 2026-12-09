@@ -141,12 +141,9 @@ struct ToolTile<Destination: View>: View {
                 Text(title)
                     .typography(isLarge ? .bodyEmphasis : .calloutEmphasis)
                     .foregroundStyle(.neutralInk)
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.8)
                 Text(subtitle ?? " ")
                     .typography(.footnote)
                     .foregroundStyle(warning ? .statusWarning : .neutralGray)
-                    .lineLimit(1)
                     .padding(.top, isLarge ? 2 : 0)
             }
             .padding(isLarge ? Spacing.s16 : Spacing.s14)
