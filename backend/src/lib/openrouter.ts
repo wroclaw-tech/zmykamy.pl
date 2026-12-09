@@ -4,7 +4,7 @@ import { logger } from "./logger";
 
 const OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions";
 const OPENROUTER_TIMEOUT_MS = 30_000;
-const DEFAULT_MODEL = "google/gemini-3.8-flash";
+const DEFAULT_MODEL = "google/gemini-3.5-flash-lite";
 
 export type ImageInput = { data: ArrayBuffer; contentType: string };
 
@@ -31,6 +31,7 @@ const requestCompletion = async (apiKey: string, extraction: ImageExtraction) =>
     body: JSON.stringify({
       model: process.env.OPENROUTER_MODEL || DEFAULT_MODEL,
       temperature: 0,
+      reasoning: { effort: "low" },
       messages: [
         { role: "system", content: extraction.instructions },
         {
