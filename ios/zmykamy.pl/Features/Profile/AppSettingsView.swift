@@ -3,6 +3,7 @@ import SwiftUI
 struct AppSettingsView: View {
     let user: AuthUser
     @Environment(\.theme) private var theme
+    @AppStorage(SoundPlayer.enabledKey) private var soundsEnabled = true
 
     private var currentClimate: VacationClimate {
         VacationClimate(rawValue: user.themePalette ?? "") ?? .ocean
@@ -18,6 +19,18 @@ struct AppSettingsView: View {
                     } rowDetails: {
                         ThemePreview(theme: theme, size: 16)
                     }
+                }
+                ListCard {
+                    HStack(spacing: Spacing.s12) {
+                        IconBadge(image: .musicNote, foreground: theme.accent, background: theme.accentTint)
+                        Toggle("Dźwięki", isOn: $soundsEnabled)
+                            .typography(.bodyRegular)
+                            .foregroundStyle(.neutralInk)
+                    }
+                    .padding(.leading, Spacing.s14)
+                    .padding(.trailing, Spacing.s16)
+                    .padding(.vertical, Spacing.s12)
+                    .frame(minHeight: 58)
                 }
             }
             .padding(.horizontal, Spacing.gutter)
