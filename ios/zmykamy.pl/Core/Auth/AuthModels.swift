@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated struct AuthUser: Codable, Equatable, Identifiable, Sendable {
+nonisolated struct AuthUser: Codable, Equatable, Sendable {
     let id: String
     let name: String
     let email: String
@@ -16,7 +16,7 @@ nonisolated struct AuthUser: Codable, Equatable, Identifiable, Sendable {
     var iban: String? = nil
 }
 
-nonisolated struct AuthSessionInfo: Codable, Equatable, Sendable {
+nonisolated struct AuthSessionInfo: Decodable, Sendable {
     let id: String
     let expiresAt: Date
 }
@@ -79,12 +79,10 @@ nonisolated struct DeleteUserRequest: Encodable, Sendable {
 nonisolated struct DeviceSession: Decodable, Identifiable, Sendable {
     let id: String
     let token: String
-    let createdAt: Date
     let updatedAt: Date
     let userAgent: String?
     let deviceName: String?
     let city: String?
-    let countryCode: String?
 }
 
 /// Persisted in the keychain so the app can open signed in without a network round trip.

@@ -22,7 +22,7 @@ nonisolated extension Trip {
 }
 
 /// Splits trips into the list sections: the hero trip, upcoming ones and finished ones.
-nonisolated struct TripSections: Equatable {
+nonisolated struct TripSections {
     let featured: Trip?
     let planned: [Trip]
     let past: [Trip]

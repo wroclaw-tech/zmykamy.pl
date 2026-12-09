@@ -33,7 +33,6 @@ struct InviteQRSheet: View {
                 }
             }
         }
-        .presentationDetents([.large])
     }
 
     @ViewBuilder

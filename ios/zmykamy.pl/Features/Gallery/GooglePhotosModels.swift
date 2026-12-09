@@ -1,7 +1,7 @@
 import CryptoKit
 import Foundation
 
-nonisolated struct GoogleOAuth: Equatable, Sendable {
+nonisolated struct GoogleOAuth: Sendable {
     static let scope = "https://www.googleapis.com/auth/photospicker.mediaitems.readonly"
     static let authorizationURL = URL(string: "https://accounts.google.com/o/oauth2/v2/auth")!
 
@@ -85,7 +85,7 @@ private extension Data {
     }
 }
 
-nonisolated struct GoogleAccessToken: Equatable, Sendable {
+nonisolated struct GoogleAccessToken: Sendable {
     let value: String
     let expiresAt: Date
 
@@ -115,8 +115,8 @@ nonisolated enum GoogleDuration {
     }
 }
 
-nonisolated struct PickerSession: Decodable, Equatable, Sendable {
-    struct PollingConfig: Decodable, Equatable, Sendable {
+nonisolated struct PickerSession: Decodable, Sendable {
+    struct PollingConfig: Decodable, Sendable {
         let pollInterval: String?
         let timeoutIn: String?
     }
@@ -153,18 +153,18 @@ nonisolated enum PickerPoll: Equatable, Sendable {
     }
 }
 
-nonisolated struct PickedMediaItem: Decodable, Equatable, Sendable {
-    struct MediaFile: Decodable, Equatable, Sendable {
+nonisolated struct PickedMediaItem: Decodable, Sendable {
+    struct MediaFile: Decodable, Sendable {
         let baseUrl: String
         let mimeType: String?
         let mediaFileMetadata: Metadata?
     }
 
-    struct Metadata: Decodable, Equatable, Sendable {
+    struct Metadata: Decodable, Sendable {
         let videoMetadata: VideoMetadata?
     }
 
-    struct VideoMetadata: Decodable, Equatable, Sendable {
+    struct VideoMetadata: Decodable, Sendable {
         let processingStatus: String?
     }
 

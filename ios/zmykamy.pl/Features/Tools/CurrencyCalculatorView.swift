@@ -15,7 +15,7 @@ struct CurrencyCalculatorView: View {
     @State private var draft: ExpenseDraft?
     @State private var picker: CurrencySide?
 
-    private enum CurrencySide: String, Identifiable {
+    private enum CurrencySide: Identifiable {
         case source, target
         var id: Self { self }
     }

@@ -1,5 +1,4 @@
 import SwiftUI
-import UIKit
 
 struct PayTransferSheet: View {
     let trip: Trip

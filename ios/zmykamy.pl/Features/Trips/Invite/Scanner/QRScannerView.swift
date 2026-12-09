@@ -69,7 +69,7 @@ struct QRScannerView: UIViewControllerRepresentable {
             guard !hasFailed, !isDismantled else { return }
             hasFailed = true
             // Startup can fail during a SwiftUI update; publish the error after that update finishes.
-            Task { @MainActor [weak self] in
+            Task { [weak self] in
                 guard let self, !isDismantled else { return }
                 onUnavailable()
             }

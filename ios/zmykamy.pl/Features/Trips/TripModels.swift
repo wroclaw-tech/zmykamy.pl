@@ -123,13 +123,13 @@ nonisolated struct CoverUploadResponse: Decodable, Sendable {
     let key: String
 }
 
-nonisolated struct TripInvite: Decodable, Equatable, Sendable {
+nonisolated struct TripInvite: Decodable, Sendable {
     let code: String
     let url: URL
 }
 
-nonisolated struct InvitePreview: Decodable, Equatable, Sendable {
-    struct Destination: Decodable, Equatable, Sendable {
+nonisolated struct InvitePreview: Decodable, Sendable {
+    struct Destination: Decodable, Sendable {
         let name: String
         let country: String?
     }

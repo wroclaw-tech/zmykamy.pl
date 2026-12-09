@@ -148,7 +148,7 @@ nonisolated enum GalleryFilter: String, CaseIterable, Identifiable, Sendable {
     }
 }
 
-nonisolated struct GalleryDay: Identifiable, Equatable, Sendable {
+nonisolated struct GalleryDay: Identifiable, Sendable {
     let date: LocalDate
     let items: [MediaItem]
 

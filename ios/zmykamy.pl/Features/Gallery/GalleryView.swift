@@ -101,14 +101,12 @@ struct GalleryView: View {
             let uploads = store.uploads(for: trip)
             ScrollView {
                 VStack(alignment: .leading, spacing: Spacing.s16) {
-                    HStack {
-                        Picker("Rodzaj", selection: $filter) {
-                            ForEach(GalleryFilter.allCases) { filter in
-                                Text(filter.rawValue).tag(filter)
-                            }
+                    Picker("Rodzaj", selection: $filter) {
+                        ForEach(GalleryFilter.allCases) { filter in
+                            Text(filter.rawValue).tag(filter)
                         }
-                        .pickerStyle(.segmented)
                     }
+                    .pickerStyle(.segmented)
                     .padding(.horizontal, Spacing.gutter)
 
                     Text(GalleryFormat.counts(items))

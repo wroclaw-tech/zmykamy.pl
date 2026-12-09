@@ -1,6 +1,6 @@
 import Foundation
 
-nonisolated struct ExpensePerson: Codable, Hashable, Sendable {
+nonisolated struct ExpensePerson: Codable, Equatable, Sendable {
     let userId: String
     let name: String
 }
@@ -202,7 +202,7 @@ nonisolated enum ExpenseSplit {
     }
 }
 
-nonisolated struct ExpenseDay: Identifiable, Equatable, Sendable {
+nonisolated struct ExpenseDay: Identifiable, Sendable {
     let date: LocalDate
     let expenses: [Expense]
 
@@ -210,8 +210,8 @@ nonisolated struct ExpenseDay: Identifiable, Equatable, Sendable {
     var total: Int { expenses.reduce(0) { $0 + $1.amount } }
 }
 
-nonisolated struct ExpenseSummary: Equatable, Sendable {
-    struct Payer: Equatable, Identifiable, Sendable {
+nonisolated struct ExpenseSummary: Sendable {
+    struct Payer: Identifiable, Sendable {
         let userId: String
         let name: String
         let amount: Int
