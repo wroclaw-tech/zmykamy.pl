@@ -33,7 +33,6 @@ struct InviteQRSheet: View {
                 }
             }
         }
-        .presentationDetents([.large])
     }
 
     @ViewBuilder
@@ -76,7 +75,6 @@ private struct InviteQRCodeView: View {
 struct InviteQRShareImage: Transferable {
     let image: UIImage
 
-    @MainActor
     init?(url: URL) {
         guard let code = QRCode.image(for: url.absoluteString) else { return nil }
         let renderer = ImageRenderer(content: InviteQRCodeView(image: code).environment(\.colorScheme, .light))

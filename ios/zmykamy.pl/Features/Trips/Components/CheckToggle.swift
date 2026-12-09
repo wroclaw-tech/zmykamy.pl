@@ -8,19 +8,10 @@ struct CheckToggle: View {
 
     var body: some View {
         Button(action: action) {
-            Group {
-                if isOn {
-                    Image(.checkCircle)
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(theme.accent)
-                } else {
-                    Image(.radioButtonUnchecked)
-                        .resizable()
-                        .scaledToFit()
-                        .foregroundStyle(.neutralGray3)
-                }
-            }
+            Image(isOn ? .checkCircle : .radioButtonUnchecked)
+                .resizable()
+                .scaledToFit()
+                .foregroundStyle(isOn ? theme.accent : Color.neutralGray3)
             .frame(width: size, height: size)
             .contentShape(.rect)
         }

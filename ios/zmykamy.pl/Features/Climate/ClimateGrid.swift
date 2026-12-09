@@ -7,7 +7,6 @@ private struct ClimateTile: View {
     @Environment(\.theme) private var theme
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: 24)
         Color.clear
             .frame(height: 144)
             .overlay {
@@ -34,15 +33,13 @@ private struct ClimateTile: View {
                 selectionIndicator
                     .padding(isSelected ? 10 : Spacing.s12)
             }
-            .clipShape(shape)
+            .clipShape(.rect(cornerRadius: 24))
             .background {
                 if isSelected {
-                    RoundedRectangle(cornerRadius: 27).fill(.surfaceCard).padding(-3)
-                }
-            }
-            .background {
-                if isSelected {
-                    RoundedRectangle(cornerRadius: 30).fill(theme.accent).padding(-6)
+                    ZStack {
+                        RoundedRectangle(cornerRadius: 30).fill(theme.accent).padding(-6)
+                        RoundedRectangle(cornerRadius: 27).fill(.surfaceCard).padding(-3)
+                    }
                 }
             }
             .shadow(

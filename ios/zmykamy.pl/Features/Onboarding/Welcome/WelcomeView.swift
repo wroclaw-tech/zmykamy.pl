@@ -166,7 +166,6 @@ struct WelcomeView: View {
                 }
                 .buttonStyle(.glassProminent)
                 .controlSize(.extraLarge)
-                .tint(theme.accent)
 
                 Button(action: onLogin) {
                     Text("Mam już konto")

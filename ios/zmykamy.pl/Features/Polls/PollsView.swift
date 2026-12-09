@@ -19,18 +19,10 @@ private struct PollOptionRow: View {
     var body: some View {
         Button(action: action) {
             HStack(spacing: 10) {
-                Group {
-                    if isMine {
-                        Image(.checkCircle)
-                            .resizable()
-                            .foregroundStyle(theme.accent)
-                    } else {
-                        Image(.radioButtonUnchecked)
-                            .resizable()
-                            .foregroundStyle(.neutralGray3)
-                    }
-                }
-                .scaledToFit()
+                Image(isMine ? .checkCircle : .radioButtonUnchecked)
+                    .resizable()
+                    .scaledToFit()
+                    .foregroundStyle(isMine ? theme.accent : Color.neutralGray3)
                 .frame(width: 24, height: 24)
                 VStack(alignment: .leading, spacing: 2) {
                     Text(option.name)

@@ -170,7 +170,6 @@ struct DocumentFormView: View {
         .task { if plans.plan(for: trip) == nil { try? await plans.load(trip) } }
     }
 
-    @ViewBuilder
     private var sourceCard: some View {
         FormCard(title: "Plik albo link") {
             if document == nil {

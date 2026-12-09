@@ -68,20 +68,18 @@ private struct DangerRow: View {
 
     var body: some View {
         Button(action: action) {
-            Group {
-                HStack(spacing: Spacing.s12) {
-                    IconBadge(image: icon, foreground: .statusDanger, background: .statusDanger.opacity(0.1))
-                    Text(title)
-                        .typography(.bodyRegular)
-                        .foregroundStyle(.statusDanger)
-                    Spacer(minLength: 0)
-                }
-                .padding(.leading, Spacing.s14)
-                .padding(.trailing, Spacing.s16)
-                .padding(.vertical, Spacing.s12)
-                .frame(minHeight: 58)
-                .contentShape(.rect)
+            HStack(spacing: Spacing.s12) {
+                IconBadge(image: icon, foreground: .statusDanger, background: .statusDanger.opacity(0.1))
+                Text(title)
+                    .typography(.bodyRegular)
+                    .foregroundStyle(.statusDanger)
+                Spacer(minLength: 0)
             }
+            .padding(.leading, Spacing.s14)
+            .padding(.trailing, Spacing.s16)
+            .padding(.vertical, Spacing.s12)
+            .frame(minHeight: 58)
+            .contentShape(.rect)
         }
         .buttonStyle(.plain)
     }

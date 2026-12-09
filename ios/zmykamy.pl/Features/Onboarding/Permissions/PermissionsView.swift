@@ -3,7 +3,6 @@ import SwiftUI
 private struct PermissionButton: View {
     let status: PermissionStatus
     let onRequest: () -> Void
-    @Environment(\.theme) private var theme
     @Environment(\.openURL) private var openURL
 
     var body: some View {
@@ -44,7 +43,6 @@ private struct PermissionButton: View {
         }
         .buttonStyle(.glassProminent)
         .controlSize(.large)
-        .tint(theme.accent)
     }
 }
 
