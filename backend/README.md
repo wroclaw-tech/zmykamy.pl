@@ -29,6 +29,8 @@ Some endpoints are rate limited with fixed windows shared by all instances (stor
 - `/auth/*` — 120 per minute per IP, on top of the stricter limits below
 - `POST /auth/sign-in/*` — 20 per 15 minutes per IP
 - `POST /auth/sign-up/*` — 10 per hour per IP
+- `POST /auth/email-otp/request-password-reset` — 5 per 15 minutes per IP and 5 per hour per e-mail address
+- `POST /auth/email-otp/reset-password` — 10 per 15 minutes per IP
 - `GET /invites/:slug` — 60 per minute per IP
 - `POST /invites/:slug/join` — 20 per 15 minutes per user
 - `POST /trips/:id/media/upload-url`, `/documents/upload-url` and `/cover/upload-url` — 300 per hour per user, shared
@@ -57,6 +59,8 @@ Some endpoints are rate limited with fixed windows shared by all instances (stor
 - `POST /auth/revoke-session` — `{ token }`
 - `POST /auth/revoke-other-sessions` — sign out all other devices
 - `POST /auth/revoke-sessions` — sign out all devices, including the current one
+- `POST /auth/email-otp/request-password-reset` — `{ email }`; e-mails a 6-digit code valid for 10 minutes and returns `{ "success": true }` whether or not the address has an account. A new request replaces the previous code
+- `POST /auth/email-otp/reset-password` — `{ email, otp, password }`; sets the new password (same length rules as sign-up) and signs out all devices, returns `{ "success": true }`. Fails with `400 INVALID_OTP`, `400 OTP_EXPIRED`, or `403 TOO_MANY_ATTEMPTS` after 5 wrong codes (request a new one); the endpoint doesn't sign in, so call `sign-in/email` afterwards
 - `POST /auth/delete-user` — `{ password }`; permanently deletes the account with its sessions and linked accounts. `password` can be omitted (e.g. for accounts without one) when the session was created within the last day
 
 ### Trips
