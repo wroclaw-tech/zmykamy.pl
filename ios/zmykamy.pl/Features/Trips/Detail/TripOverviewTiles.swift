@@ -119,21 +119,20 @@ struct TripWeatherTile: View {
     }
 }
 
-/// Map tile on the trip overview with directions to the next place from the plan.
+/// Map tile on the trip overview with directions to the next place from the plan, or to the trip destination.
 struct TripPlaceTile: View {
-    let point: PlanPoint
-    let coordinate: PlanCoordinate
+    let place: TripPlace
     @Environment(\.theme) private var theme
     @Environment(\.openURL) private var openURL
 
     private var location: CLLocationCoordinate2D {
-        CLLocationCoordinate2D(latitude: coordinate.latitude, longitude: coordinate.longitude)
+        CLLocationCoordinate2D(latitude: place.coordinate.latitude, longitude: place.coordinate.longitude)
     }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
-            Map(initialPosition: .camera(MapCamera(centerCoordinate: location, distance: 1500)), interactionModes: []) {
-                Annotation(point.place ?? point.title, coordinate: location, anchor: .bottom) {
+            Map(initialPosition: .camera(MapCamera(centerCoordinate: location, distance: place.distance)), interactionModes: []) {
+                Annotation(place.name, coordinate: location, anchor: .bottom) {
                     Image(.locationOn)
                         .resizable()
                         .frame(width: 34, height: 34)
@@ -141,12 +140,13 @@ struct TripPlaceTile: View {
                 }
                 .annotationTitles(.hidden)
             }
+            .id(place)
             .frame(height: 95)
             .allowsHitTesting(false)
             .accessibilityHidden(true)
             HStack(alignment: .center, spacing: Spacing.s4) {
                 VStack(alignment: .leading, spacing: 2) {
-                    Text(point.place ?? point.title)
+                    Text(place.name)
                         .typography(.subheadEmphasis)
                         .foregroundStyle(.neutralInk)
                         .lineLimit(2)
@@ -158,7 +158,7 @@ struct TripPlaceTile: View {
                 Menu {
                     ForEach(MapsApp.allCases) { app in
                         Button(app.title, image: app.icon) {
-                            if let url = app.directionsURL(to: coordinate) {
+                            if let url = app.directionsURL(to: place.coordinate) {
                                 openURL(url)
                             }
                         }
@@ -171,7 +171,7 @@ struct TripPlaceTile: View {
                         .frame(width: 32, height: 32)
                         .background(theme.accent, in: .circle)
                 }
-                .accessibilityLabel("Nawiguj do \(point.place ?? point.title)")
+                .accessibilityLabel("Nawiguj do \(place.name)")
             }
             .padding(.horizontal, Spacing.s14)
             .frame(maxHeight: .infinity)
@@ -191,5 +191,26 @@ nonisolated extension TripPlan {
         let today = LocalDate(now, calendar: calendar)
         let time = PlanTime(now, calendar: calendar)
         return located.first { ($0.date, $0.time) >= (today, time) } ?? located.first
+    }
+}
+
+nonisolated struct TripPlace: Hashable, Sendable {
+    let name: String
+    let coordinate: PlanCoordinate
+    let distance: Double
+}
+
+nonisolated extension Trip {
+    /// The next located plan point, otherwise the trip destination, so the map shows before any point is added.
+    func mapPlace(plan: TripPlan?, at now: Date, calendar: Calendar) -> TripPlace? {
+        if let point = plan?.nextLocatedPoint(at: now, calendar: calendar), let coordinate = point.coordinate {
+            return TripPlace(name: point.place ?? point.title, coordinate: coordinate, distance: 1500)
+        }
+        guard let destination, let latitude = destination.latitude, let longitude = destination.longitude else { return nil }
+        return TripPlace(
+            name: destination.name,
+            coordinate: PlanCoordinate(latitude: latitude, longitude: longitude),
+            distance: 25_000
+        )
     }
 }
