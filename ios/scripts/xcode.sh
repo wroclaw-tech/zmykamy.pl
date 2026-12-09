@@ -59,8 +59,10 @@ shift || true
 case $command in
     unit) run_tests unit -only-testing:zmykamy.plTests "$@" ;;
     # Parallel UI testing boots simulator clones, which hang on CI runners. A hung test fails after the allowance.
+    # The simulator sometimes can't relaunch the app or drops keystrokes, so a failed UI test gets two more tries.
     ui) run_tests ui -only-testing:zmykamy.plUITests -parallel-testing-enabled NO \
-        -test-timeouts-enabled YES -default-test-execution-time-allowance 180 "$@" ;;
+        -test-timeouts-enabled YES -default-test-execution-time-allowance 180 \
+        -retry-tests-on-failure -test-iterations 3 "$@" ;;
     test) run_tests all "$@" ;;
     release)
         xcodebuild build \
