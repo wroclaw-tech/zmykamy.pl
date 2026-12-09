@@ -73,9 +73,11 @@ final class OnboardingUITests: XCTestCase {
         button("Zresetuj je.").tap()
 
         let send = button("Wyślij kod")
-        XCTAssertFalse(send.isEnabled, "The address from the login screen is incomplete")
-        app.textFields["E-mail"].tap()
-        app.textFields["E-mail"].typeText(".pl")
+        let resetEmail = app.textFields.matching(NSPredicate(format: "placeholderValue == %@", "np. kuba@zmykamy.pl")).firstMatch
+        XCTAssertEqual(resetEmail.value as? String, "kuba@zmykamy", "Takes the address from the login screen")
+        XCTAssertFalse(send.isEnabled, "The address is incomplete")
+        resetEmail.tap()
+        resetEmail.typeText(".pl")
         XCTAssertTrue(send.isEnabled)
     }
 
